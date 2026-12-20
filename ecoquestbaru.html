@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECO QUEST: Adventure of Ecosystem</title>
+<style>
+@font-face{font-family:'OpenDyslexic';src:url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/files/opendyslexic-latin-400-normal.woff2') format('woff2');font-display:swap}
+:root{--green:#2D6A4F;--lgreen:#52B788;--blue:#0077B6;--brown:#7F4F24;--bg:#EEF8F1;--surface:#fff;--soft:#E3F3EA;--text:#14261D;--muted:#42554A;--border:#B7D8C4;--primary:#2D6A4F;--on-primary:#fff;--ok:#12703F;--bad:#B3261E;--warnbg:#FFB703;--warntext:#1B1B1B;--focus:#E85D04;--shadow:0 4px 14px rgba(20,60,40,.13)}
+body.hc{--bg:#000;--surface:#000;--soft:#111;--text:#fff;--muted:#fff;--border:#ffeb3b;--primary:#ffeb3b;--on-primary:#000;--green:#ffeb3b;--blue:#ffeb3b;--ok:#7CFC00;--bad:#ff7b72;--focus:#00e5ff}
+*{box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+body.dys{font-family:'OpenDyslexic','Comic Sans MS','Comic Neue',sans-serif}
+body.space{letter-spacing:.07em;word-spacing:.2em;line-height:2}
+body.space p,body.space li{margin-bottom:1.4em}
+body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3{line-height:1.25;color:var(--green);margin:.2em 0 .5em}
+h1{font-size:1.9rem}h2{font-size:1.5rem}h3{font-size:1.15rem}
+a{color:var(--blue)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--primary);color:var(--on-primary);padding:.6rem 1rem;z-index:1000}
+.skip:focus{left:0}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:1rem}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#2d6a4f 0%,#21523c 100%);color:#fff;box-shadow:var(--shadow)}
+body.hc .topbar{background:#000;border-bottom:3px solid #ffeb3b;color:#ffeb3b}
+.topbar .wrap{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;padding:.5rem 1rem}
+.brand{font-weight:800;letter-spacing:.04em;display:flex;gap:.4rem;align-items:center;font-size:1.1rem}
+.hud{display:flex;gap:.7rem;align-items:center;margin-left:auto;flex-wrap:wrap;font-size:.9rem}
+.hud .pill{background:rgba(255,255,255,.18);padding:.22rem .72rem;border-radius:99px;display:flex;gap:.3rem;align-items:center}
+body.hc .hud .pill{background:#111;border:1px solid #ffeb3b}
+.pbar{width:120px;height:10px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.pbar>i{display:block;height:100%;background:linear-gradient(90deg,#f5b942,#ffd86b);width:0;transition:width .6s}
+.btn{font:inherit;font-weight:700;border:2px solid var(--primary);background:var(--surface);color:var(--primary);padding:.55rem 1rem;border-radius:12px;cursor:pointer;display:inline-flex;gap:.45rem;align-items:center;justify-content:center;min-height:44px;text-decoration:none;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-ghost{background:transparent}
+.topbar .btn{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5);min-height:38px;padding:.3rem .8rem}
+body.hc .topbar .btn{color:#ffeb3b;border-color:#ffeb3b;background:#000}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+.btn.armed{background:var(--warnbg);color:var(--warntext);border-color:#B85C00;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,183,3,.45)}}
+.card{background:var(--surface);border:2px solid var(--border);border-radius:16px;padding:1rem;box-shadow:var(--shadow)}
+.grid{display:grid;gap:1rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.eyebrow{text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;color:var(--blue);font-weight:800;margin:0}
+.lead{font-size:1.05rem}
+.ph{display:block;position:relative;background:var(--soft);border-radius:12px;overflow:hidden;min-height:90px}
+.ph img{display:block;width:100%;height:190px;object-fit:cover;background:var(--soft)}
+.ph.sm img{height:92px}.ph.md img{height:150px}.ph.lg img{height:260px}
+.credit{display:block;font-size:.72rem;color:var(--muted);padding:.15rem .4rem;background:var(--surface)}
+.ph.sm .credit{display:none}
+.altcap{display:none;font-size:.78rem;padding:.2rem .4rem;background:#FFF3C4;color:#222}
+body.alts .altcap{display:block}
+.problem{border-left:8px solid var(--blue)}
+.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem}
+.field label{font-weight:700}
+input[type=text],input[type=number],select,textarea{font:inherit;padding:.6rem .7rem;border:2px solid var(--green);border-radius:10px;background:var(--surface);color:var(--text);width:100%}
+body.hc input,body.hc select,body.hc textarea{border-color:#ffeb3b}
+textarea{min-height:90px;resize:vertical}
+.err{color:var(--bad);font-weight:700;min-height:1.2em;font-size:.9rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.tabs [role=tab]{font:inherit;font-weight:700;padding:.6rem 1rem;border-radius:12px 12px 0 0;border:2px solid var(--border);background:var(--soft);color:var(--text);cursor:pointer;min-height:44px}
+.tabs [role=tab][aria-selected=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.lvl-head{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.lvl-head>div{flex:1;min-width:220px}
+details.scaffold{background:var(--soft);border:2px dashed var(--green);border-radius:12px;padding:.6rem 1rem;margin:.8rem 0}
+details summary{cursor:pointer;font-weight:800;color:var(--green)}
+body.hc details summary{color:#ffeb3b}
+.stars{display:inline-flex;gap:.1rem;color:#E0A100}
+.stars .off{color:#9aa7a0}
+body.hc .stars{color:#ffeb3b}
+.chip-st{display:inline-flex;gap:.3rem;align-items:center;font-weight:800;padding:.15rem .6rem;border-radius:99px;font-size:.85rem;border:2px solid currentColor}
+.st-lock{color:#5b5b5b}.st-open{color:var(--blue)}.st-done{color:var(--ok)}
+body.hc .st-lock{color:#ccc}
+
+/* === KARAKTER 3 PILIHAN (REVISI) === */
+.active-char-box{background:linear-gradient(145deg,#f0f8f3,#e3f3ea);border-radius:16px;padding:1rem;text-align:center;border:2px solid var(--border);margin-bottom:1rem;display:flex;flex-direction:column;align-items:center}
+body.hc .active-char-box{background:#111;border-color:#ffeb3b}
+.char-tag{background:var(--primary);color:var(--on-primary);padding:.2rem .8rem;border-radius:99px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem}
+.char-svg-large{width:140px;height:185px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.15))}
+.char-desc{font-size:.88rem;color:var(--muted);max-width:300px;margin:.25rem 0 0}
+.char-selector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.5rem}
+.char-option{font:inherit;background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:.5rem .3rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.35rem;transition:all .2s}
+.char-option:hover{border-color:var(--primary);transform:translateY(-2px)}
+.char-option.active{background:var(--soft);border-color:var(--primary);box-shadow:0 4px 12px rgba(45,106,79,.2)}
+.char-thumb-svg{width:48px;height:48px;border-radius:50%;border:2px solid var(--border);background:#eef8f1;padding:2px}
+.char-option.active .char-thumb-svg{border-color:var(--primary)}
+.char-title{font-size:.78rem;font-weight:800;color:var(--green);text-align:center}
+
+/* === PETA 2.5D STYLIZED (REVISI) === */
+.map-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:380px;border-radius:20px;overflow:hidden;border:4px solid var(--green);box-shadow:0 14px 32px rgba(17,56,39,.22);background:#9ad7f5;margin-top:1rem}
+.map-svg{width:100%;height:100%;display:block}
+.cloud-slow{animation:drift 32s linear infinite}
+.cloud-fast{animation:drift 22s linear infinite;animation-delay:-9s}
+@keyframes drift{0%{transform:translateX(-180px)}100%{transform:translateX(1320px)}}
+.sun-glow{transform-origin:185px 72px;animation:pulseGlow 4.5s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.18);opacity:.8}}
+.tree-sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5.2s ease-in-out infinite}
+.tree-sway.delay-1{animation-delay:-1.4s}.tree-sway.delay-2{animation-delay:-2.8s}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripplePulse 3.6s ease-in-out infinite}
+.ripple.delay{animation-delay:-1.8s}
+@keyframes ripplePulse{0%,100%{transform:scaleX(.92);opacity:.35}50%{transform:scaleX(1.06);opacity:.72}}
+.map-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:10;cursor:pointer;background:none;border:none;padding:0;font:inherit}
+.node-circle{width:76px;height:76px;border-radius:50%;border:4px solid #fff;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;box-shadow:0 7px 0 var(--node-dark),0 14px 24px rgba(0,0,0,.28);transition:transform .16s,box-shadow .16s}
+.node-circle span.num{font-size:1.45rem;line-height:1.05}
+.node-circle span.sub{font-size:.66rem;font-weight:700;opacity:.95}
+.node-done .node-circle{background:linear-gradient(180deg,#2ca367 0%,#176b41 100%);--node-dark:#0f482b}
+.node-open .node-circle{background:linear-gradient(180deg,#2492e8 0%,#095ca0 100%);--node-dark:#063d6b;animation:floatNode 2.4s ease-in-out infinite}
+.node-lock .node-circle{background:linear-gradient(180deg,#8b99a0 0%,#5e6a70 100%);--node-dark:#3e474b}
+.map-node:not(.node-lock):hover .node-circle{transform:translateY(-4px) scale(1.05);box-shadow:0 11px 0 var(--node-dark),0 20px 28px rgba(0,0,0,.3)}
+@keyframes floatNode{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+body.hc .node-circle{background:#ffeb3b!important;color:#000!important;border-color:#000!important;--node-dark:#887a00}
+.node-label{margin-top:10px;background:rgba(255,255,255,.96);color:#163024;font-size:.76rem;font-weight:800;padding:4px 10px;border-radius:10px;border:2px solid #243b31;box-shadow:0 4px 10px rgba(0,0,0,.16);white-space:nowrap}
+.lvcards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:1rem}
+.progress{height:16px;border-radius:99px;background:var(--soft);border:2px solid var(--green);overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--lgreen),var(--green));transition:width .7s}
+
+/* === GAME LEVEL 1 === */
+.stage{position:relative;border:3px solid var(--green);border-radius:16px;overflow:hidden;background:#63b365;touch-action:pan-y}
+#cv1{display:block;width:100%;height:auto}
+.joy{position:absolute;left:14px;bottom:14px;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid rgba(255,255,255,.8);touch-action:none}
+.knob{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,119,182,.9);border:3px solid #fff}
+.interact{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.stage-help{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;padding:.3rem .6rem;border-radius:10px;max-width:60%}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:.5rem 0}
+.chip{display:inline-flex;gap:.35rem;align-items:center;padding:.25rem .7rem;border-radius:99px;border:2px solid var(--border);background:var(--surface);font-size:.88rem;font-weight:700}
+.chip.on{border-color:var(--ok);color:var(--ok);background:var(--soft)}
+.altbtns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.2rem .7rem;border-radius:99px;font-weight:800;color:#fff}
+.badge.biotik{background:#2D6A4F}.badge.abiotik{background:#0077B6}
+body.hc .badge{color:#000;background:#ffeb3b}
+.overlay{position:fixed;inset:0;background:rgba(10,30,20,.7);z-index:200;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal{background:var(--surface);color:var(--text);border:3px solid var(--green);border-radius:18px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:1.2rem}
+.modal .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;background:var(--surface)}
+th,td{border:2px solid var(--border);padding:.5rem;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.fb{margin-top:.6rem;padding:.6rem .8rem;border-radius:10px;border:2px solid;font-size:.95rem}
+.fb.ok,.res-item.ok{border-color:var(--ok);background:var(--soft)}
+.fb.bad,.res-item.bad{border-color:var(--bad);background:var(--soft)}
+.fb strong.o{color:var(--ok)}.fb strong.b{color:var(--bad)}
+.res-item{list-style:none;border:2px solid;border-radius:10px;padding:.5rem .8rem;margin:.4rem 0}
+.res-item strong.o{color:var(--ok)}.res-item strong.b{color:var(--bad)}
+ul.res{padding:0;margin:.6rem 0}
+fieldset.q{border:2px solid var(--border);border-radius:14px;margin:1rem 0;padding:1rem;background:var(--surface)}
+fieldset.q legend{font-weight:700;padding:0 .4rem;max-width:100%}
+.opt{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .7rem;border:2px solid var(--border);border-radius:10px;margin:.4rem 0;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt input{margin-top:.35rem;width:1.1rem;height:1.1rem}
+.opt .ol{font-weight:900;color:var(--blue)}
+body.hc .opt .ol{color:#ffeb3b}
+.opt.right{border-color:var(--ok);background:var(--soft)}.opt.wrong{border-color:var(--bad)}
+.dgrid{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.pool,.zone{min-height:130px;border:3px dashed var(--border);border-radius:14px;padding:.6rem;background:var(--soft)}
+.zone.biotik{border-color:var(--green)}.zone.abiotik{border-color:var(--blue)}
+.zone h3{margin:0 0 .5rem}
+.dcard{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:.3rem;display:flex;flex-direction:column;gap:.3rem}
+.dcard.dragging{opacity:.35}
+.dcard.sel{outline:4px solid var(--focus)}
+.dcard.ok{border-color:var(--ok)}.dcard.bad{border-color:var(--bad)}
+.dhandle{font:inherit;background:none;border:none;padding:0;cursor:grab;color:var(--text);text-align:center;touch-action:none;display:block;width:100%}
+.dhandle .cname{display:block;font-weight:800;margin-top:.2rem}
+.quick{display:flex;gap:.2rem;flex-wrap:wrap}
+.qb{font:inherit;font-size:.78rem;font-weight:800;padding:.25rem .4rem;border-radius:8px;border:2px solid var(--green);background:var(--surface);color:var(--green);cursor:pointer;flex:1;min-height:32px}
+.qb.on{background:var(--primary);color:var(--on-primary)}
+.res{font-weight:800;font-size:.85rem;padding:.2rem}
+.ghost{position:fixed;z-index:300;pointer-events:none;opacity:.92;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.zone.hot{background:#FFF3C4}
+
+/* === LEVEL 3 MATCHING & TANAMAN 2.5D (REVISI) === */
+.match{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin:1rem 0}
+.match svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.mi{font:inherit;display:flex;gap:.65rem;align-items:center;width:100%;text-align:left;font-weight:700;padding:.65rem .8rem;margin-bottom:.8rem;border-radius:12px;border:3px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;min-height:56px}
+.mi .mtxt{flex:1}
+.mi[aria-pressed=true]{border-color:var(--focus);background:#FFF3C4;color:#14261D}
+.mi.linked{border-color:var(--blue)}
+.mi.right{border-color:var(--ok)}.mi.wrong{border-color:var(--bad)}
+.diag{display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:auto auto auto;gap:.75rem;max-width:780px;margin:1rem auto;align-items:center;background:var(--surface);padding:1rem;border-radius:18px;border:2px solid var(--border)}
+.slot{font:inherit;min-height:90px;border:3px dashed var(--blue);border-radius:14px;background:var(--soft);color:var(--text);font-weight:700;padding:.5rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;text-align:center;transition:transform .16s}
+.slot:hover{transform:translateY(-2px)}
+.slot.filled{border-style:solid;background:var(--surface)}
+.slot.ok{border-color:var(--ok)}.slot.bad{border-color:var(--bad)}
+.slot.hot{background:#FFF3C4}
+.tcard{font:inherit;font-weight:800;display:inline-flex;gap:.5rem;align-items:center;padding:.35rem .75rem .35rem .35rem;border:2px solid var(--blue);border-radius:12px;background:var(--surface);color:var(--text);cursor:grab;touch-action:none;min-height:46px}
+.dcard.tc{border:none;padding:0;background:none;display:inline-block}
+.dcard.tc.sel .tcard{outline:4px solid var(--focus)}
+.plant-svg{width:100%;max-width:250px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 12px 14px rgba(18,52,35,.16))}
+.foliage-sway{transform-box:fill-box;transform-origin:50% 100%;animation:plantSway 4.2s ease-in-out infinite}
+@keyframes plantSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.2deg)}}
+.fx-layer{opacity:0;transition:opacity .4s ease}
+.fx-layer.on{opacity:1}
+.sun-beam{animation:beamPulse 2.4s ease-in-out infinite}
+@keyframes beamPulse{0%,100%{opacity:.25}50%{opacity:.65}}
+.drop{animation:fallDrop 1.4s linear infinite}
+.drop.d2{animation-delay:.45s}.drop.d3{animation-delay:.9s}
+@keyframes fallDrop{0%{transform:translateY(-10px);opacity:0}20%{opacity:1}100%{transform:translateY(34px);opacity:0}}
+.air-puff{animation:driftAir 2.6s ease-in-out infinite}
+.air-puff.a2{animation-delay:.8s}
+@keyframes driftAir{0%{transform:translateX(-8px);opacity:0}40%{opacity:.9}100%{transform:translateX(18px);opacity:0}}
+.sparkle{transform-box:fill-box;transform-origin:center;animation:twinkle 1.8s ease-in-out infinite}
+.sparkle.s2{animation-delay:.6s}.sparkle.s3{animation-delay:1.2s}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.3}50%{transform:scale(1.25);opacity:1}}
+
+/* === SIMULASI L4 & LAINNYA === */
+.sim{display:grid;gap:1rem}
+.sim.split{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.meter{margin:.5rem 0}
+.meter .bar{height:16px;border-radius:99px;background:var(--soft);border:2px solid var(--border);overflow:hidden}
+.meter .bar i{display:block;height:100%;transition:width 1s}
+.seg{display:inline-flex;gap:.4rem;flex-wrap:wrap}
+.seg button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.cloze{line-height:2.6;font-size:1.05rem}
+.cloze input{display:inline-block;width:auto;min-width:9rem;max-width:100%;margin:0 .2rem}
+.cloze input.wide{min-width:18rem}
+.mic{padding:.3rem .6rem;min-height:38px}
+.mic.rec{background:var(--bad);color:#fff;border-color:var(--bad)}
+.rowflex{display:flex;gap:.5rem;align-items:flex-start}
+.rowflex textarea,.rowflex input{flex:1}
+.fab{position:fixed;right:14px;z-index:90;width:54px;height:54px;border-radius:50%;border:3px solid #fff;background:var(--blue);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.fab .ic{width:1.6rem;height:1.6rem}
+body.hc .fab{background:#ffeb3b;color:#000;border-color:#000}
+#a11yFab{bottom:14px}#glosFab{bottom:80px;background:var(--brown)}
+#a11yPanel{position:fixed;right:14px;bottom:80px;z-index:95;width:min(360px,calc(100vw - 28px));max-height:78vh;overflow:auto;background:var(--surface);color:var(--text);border:3px solid var(--blue);border-radius:16px;padding:1rem;box-shadow:var(--shadow)}
+#a11yPanel .row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--border)}
+.sizes{display:flex;gap:.3rem}
+.sizes button{font:inherit;font-weight:800;border:2px solid var(--green);background:var(--surface);color:var(--text);border-radius:8px;padding:.2rem .5rem;cursor:pointer;min-height:36px}
+.sizes button[aria-pressed=true]{background:var(--primary);color:var(--on-primary)}
+.sw{font:inherit;border:2px solid var(--green);background:var(--surface);color:var(--text);border-radius:99px;padding:.25rem .8rem;font-weight:800;cursor:pointer;min-width:74px}
+.sw[aria-checked=true]{background:var(--primary);color:var(--on-primary)}
+#toasts{position:fixed;left:50%;transform:translateX(-50%);top:70px;z-index:500;display:flex;flex-direction:column;gap:.5rem;width:min(520px,calc(100vw - 20px));pointer-events:none}
+.toast{display:flex;gap:.6rem;align-items:center;padding:.7rem 1rem;border-radius:12px;color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:tin .3s;background:#0077B6}
+.toast.success{background:#12703F}.toast.error{background:#B3261E}.toast.warn{background:#FFB703;color:#1B1B1B}
+.toast.out{opacity:0;transition:opacity .3s}
+body.hc .toast{background:#000;color:#fff;border:3px solid #ffeb3b}
+@keyframes tin{from{transform:translateY(-14px);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:400}
+.starsbig{font-size:2.6rem;text-align:center}
+.gl dt{font-weight:800;color:var(--green)}.gl dd{margin:0 0 .7rem}
+body.hc .gl dt{color:#ffeb3b}
+footer{text-align:center;color:var(--muted);padding:1.5rem;font-size:.85rem}
+@keyframes popIn{0%{transform:scale(.82);opacity:.7}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+.dcard.pop{animation:popIn .35s ease}
+.mthumb{width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none;background:var(--soft);border:2px solid var(--border);display:inline-block}
+.mthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .mthumb{width:50px;height:50px;border-radius:10px;margin:0 auto .2rem}
+.sim-photo-wrap{position:relative;border-radius:12px;overflow:hidden}
+.sim-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+@keyframes riseFade{0%{transform:translateY(0) scale(.8);opacity:0}25%{opacity:.85}100%{transform:translateY(-65px) scale(1.2);opacity:0}}
+.fx-o2{position:absolute;bottom:10%;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 8px rgba(130,235,200,.9);animation:riseFade 3.2s infinite ease-in}
+.fx-sun{position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,235,130,.55),rgba(255,235,130,0) 70%);pointer-events:none}
+.fx-dry{position:absolute;inset:0;background:linear-gradient(180deg,rgba(210,120,30,.12),rgba(130,70,20,.28));pointer-events:none}
+.fx-heat{position:absolute;bottom:12%;width:24px;height:2px;background:rgba(255,210,120,.65);border-radius:2px;animation:riseFade 2.6s infinite linear}
+.stim-box{background:var(--soft);border:2px solid var(--blue);border-radius:12px;padding:.75rem;margin:.5rem 0 .8rem;font-size:.93rem}
+.stim-box table{min-width:0;margin-top:.4rem}
+.stim-box th,.stim-box td{padding:.35rem .5rem;font-size:.88rem}
+.reload-row{display:flex;justify-content:flex-end;margin:.4rem 0}
+.btn-sm{min-height:36px;padding:.25rem .7rem;font-size:.86rem}
+.fb-tip{margin-top:.35rem;font-size:.88rem;color:var(--blue);font-weight:600}
+body.hc .fb-tip{color:#ffeb3b}
+@media (max-width:680px){h1{font-size:1.5rem}.match{gap:1.2rem}.node-circle{width:56px;height:56px}.node-label{display:none}.cloze input.wide{min-width:10rem}.diag{grid-template-columns:1fr}.diag>*{grid-column:1!important;grid-row:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4l13 8-13 8z"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 4C9 4 4 10 4 16c0 2 .8 3.2 2 4 0-5 3-9 9-12-4 3-6 6-6.5 10.5C15 18 21 14 20 4z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C8.5 8 6 11 6 14.5a6 6 0 0012 0C18 11 15.5 8 12 3z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></symbol>
+<symbol id="i-volx" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 012 2v13a2 2 0 00-2-2H3zM21 5h-7a2 2 0 00-2 2v13a2 2 0 012-2h7z"/></symbol>
+<symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M9 21l3-6 3 6"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8M10 17h4"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#main">Lewati ke konten utama</a>
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><svg class="ic" aria-hidden="true"><use href="#i-leaf"></use></svg> ECO QUEST</div>
+    <nav class="hud" id="hud" aria-label="Status pemain" hidden>
+      <span class="pill" id="hudName"></span>
+      <span class="pill"><svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg><span id="hudXp">0 XP</span></span>
+      <span class="pill"><span class="sr-only">Progres keseluruhan</span><span class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hudBar"><i id="hudBarI"></i></span><span id="hudPct">0%</span></span>
+      <button class="btn" id="sfxTopBtn" type="button" aria-pressed="true" aria-label="Suara efek game aktif"><svg class="ic" aria-hidden="true"><use href="#i-vol"></use></svg> SFX</button>
+      <button class="btn" data-nav="map"><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg> Peta</button>
+      <button class="btn" data-nav="identity"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg> Ganti Pemain</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+
+<!-- HALAMAN 1 -->
+<section id="page-orient" class="page">
+  <p class="eyebrow">IPA SMP Kelas VII - Fase D - Kurikulum Merdeka</p>
+  <h1>ECO QUEST: Adventure of Ecosystem</h1>
+  <p class="lead">Bab 5: Ekologi dan Keanekaragaman Hayati Indonesia. Subtopik: Komponen Biotik dan Abiotik serta Interaksinya. Perhatikan tiga fenomena nyata berikut. Setiap fenomena menyimpan teka-teki tentang hubungan makhluk hidup dengan lingkungannya.</p>
+  <div class="reload-row"><button type="button" class="btn btn-sm" data-reload-img>Muat Ulang Foto</button></div>
+  <div class="grid g3" id="orientCards"></div>
+  <div class="card problem" style="margin-top:1.2rem">
+    <h2>Rumusan Masalah</h2>
+    <ol>
+      <li>Bagaimana komponen biotik dan abiotik di suatu ekosistem saling bergantung dan saling memengaruhi?</li>
+      <li>Apa yang terjadi pada seluruh ekosistem ketika satu komponen abiotik (misalnya air, oksigen terlarut, atau kelembapan tanah) berubah drastis?</li>
+      <li>Mengapa organisme pengurai yang tampak sepele sangat menentukan kesuburan tanah dan keberlangsungan produsen?</li>
+    </ol>
+    <button class="btn btn-primary" data-nav="identity">Mulai Ekspedisi (Isi Identitas) <svg class="ic" aria-hidden="true"><use href="#i-right"></use></svg></button>
+  </div>
+</section>
+
+<!-- HALAMAN 2 -->
+<section id="page-identity" class="page" hidden>
+  <h1>Identitas Eco Explorer</h1>
+  <div class="grid g2">
+    <form class="card" id="idForm" novalidate autocomplete="off">
+      <h2>Formulir Explorer</h2>
+      <div class="field"><label for="fNama">Nama Lengkap</label><input id="fNama" type="text" required aria-describedby="eNama"><span class="err" id="eNama"></span></div>
+      <div class="field"><label for="fAbsen">Nomor Absen</label><input id="fAbsen" type="number" min="1" max="99" required aria-describedby="eAbsen"><span class="err" id="eAbsen"></span></div>
+      <div class="field"><label for="fKelas">Kelas</label><input id="fKelas" type="text" value="VII" required aria-describedby="eKelas"><span class="err" id="eKelas"></span></div>
+      <div class="field"><label for="fSekolah">Nama Sekolah</label><input id="fSekolah" type="text" required aria-describedby="eSekolah"><span class="err" id="eSekolah"></span></div>
+      <p style="font-size:.9rem">Kemajuanmu disimpan otomatis di perangkat ini berdasarkan kombinasi Nama, Nomor Absen, dan Kelas, sehingga data siswa lain tidak akan tercampur.</p>
+      <button type="submit" class="btn btn-primary">Mulai Petualangan <svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg></button>
+    </form>
+    <div class="card">
+      <h2>Karakter Eco Explorer</h2>
+      <div class="active-char-box">
+        <span class="char-tag" id="activeCharTag">Pemandu Ekspedisi</span>
+        <div id="activeCharSvg" class="char-svg-large"></div>
+        <h3 id="activeCharName" style="margin:.2rem 0 .1rem">Peneliti Cilik</h3>
+        <p id="activeCharDesc" class="char-desc"></p>
+      </div>
+      <p style="font-weight:800;font-size:.88rem;margin:.2rem 0">Pilih Teman Belajar (3 Pilihan):</p>
+      <div class="char-selector-grid" id="charSelector"></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:1rem">
+    <div class="card"><h2>Capaian dan Tujuan Pembelajaran</h2>
+      <p><strong>Capaian Fase D:</strong> peserta didik mampu mengidentifikasi interaksi antar makhluk hidup dan lingkungannya, serta dapat merancang upaya mencegah dan mengatasi pencemaran dan perubahan iklim.</p>
+      <ol>
+        <li>Menjelaskan konsep dasar ekosistem sebagai sistem ekologi yang tersusun atas komponen yang saling berinteraksi.</li>
+        <li>Mengidentifikasi komponen biotik beserta peran ekologisnya (produsen, konsumen, dekomposer).</li>
+        <li>Mengidentifikasi komponen abiotik beserta fungsi vitalnya dalam menopang kehidupan.</li>
+        <li>Menganalisis keterkaitan, ketergantungan, dan dampak perubahan komponen abiotik terhadap keseimbangan ekosistem.</li>
+      </ol></div>
+    <div class="card"><h2>Petunjuk Misi</h2>
+      <details open><summary>Cara bermain</summary><ul>
+        <li>Selesaikan 4 stasiun secara berurutan. Level berikutnya terbuka setelah level sebelumnya tuntas 100%.</li>
+        <li>Di setiap level, Aktivitas A harus selesai sebelum Aktivitas B terbuka.</li>
+        <li>Level 1: gerakkan karakter dengan WASD / Panah atau joystick layar, tekan E atau ketuk tombol Amati.</li>
+        <li>Mengirim jawaban memakai dua klik: klik pertama "Submit Jawaban", tombol berubah oranye, klik sekali lagi untuk mengunci.</li>
+        <li>Bintang (maks. 3) ditentukan oleh akurasi: 90% ke atas 3 bintang, 70% ke atas 2 bintang, selain itu 1 bintang.</li>
+        <li>Buka panel "Pertanyaan Pemandu" bila membutuhkan petunjuk berpikir.</li>
+        <li>Tombol bundar di pojok kanan bawah membuka Panel Aksesibilitas dan Glosarium.</li></ul></details>
+    </div>
+  </div>
+</section>
+
+<section id="page-map" class="page" hidden></section>
+<section id="page-l1" class="page" hidden></section>
+<section id="page-l2" class="page" hidden></section>
+<section id="page-l3" class="page" hidden></section>
+<section id="page-l4" class="page" hidden></section>
+<section id="page-lkpd" class="page" hidden></section>
+</main>
+<footer>ECO QUEST - Media pembelajaran IPA Kelas VII Fase D. Foto objek dimuat dari Wikipedia &amp; Wikimedia Commons.</footer>
+
+<button class="fab" id="glosFab" aria-label="Buka Glosarium Istilah Ekosistem"><svg class="ic" aria-hidden="true"><use href="#i-book"></use></svg></button>
+<button class="fab" id="a11yFab" aria-label="Buka Panel Aksesibilitas" aria-expanded="false" aria-controls="a11yPanel"><svg class="ic" aria-hidden="true"><use href="#i-access"></use></svg></button>
+<aside id="a11yPanel" role="dialog" aria-label="Panel Aksesibilitas" hidden></aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=(n,cls='')=>`<svg class="ic ${cls}" aria-hidden="true" focusable="false"><use href="#i-${n}"></use></svg>`;
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+const hasAny=(t,l)=>{const n=norm(t);return l.some(k=>n.includes(k));};
+const countAny=(t,l)=>{const n=norm(t);return l.filter(k=>n.includes(k)).length;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+
+/* ================= KARAKTER (3 PILIHAN SVG) ================= */
+const CHARS={
+  penjelajah:{tag:'Pemandu Ekspedisi',name:'Penjelajah Alam',desc:'Pemandu ekspedisi berambut cokelat, bertopi petualang, membawa kaca pembesar dan ransel biru.',
+    svg:`<svg viewBox="0 0 120 165" role="img" aria-label="Penjelajah Alam" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="158" rx="32" ry="5" fill="rgba(0,0,0,.18)"/><rect x="41" y="106" width="16" height="44" rx="5" fill="#7F4F24"/><rect x="63" y="106" width="16" height="44" rx="5" fill="#7F4F24"/><rect x="38" y="144" width="22" height="11" rx="5" fill="#3b2a1a"/><rect x="60" y="144" width="22" height="11" rx="5" fill="#3b2a1a"/><rect x="26" y="62" width="14" height="38" rx="6" fill="#0077B6"/><rect x="34" y="58" width="52" height="56" rx="14" fill="#2D6A4F"/><rect x="34" y="94" width="52" height="8" fill="#1d4a37"/><rect x="46" y="58" width="6" height="38" fill="#0077B6"/><rect x="68" y="58" width="6" height="38" fill="#0077B6"/><rect x="20" y="65" width="14" height="36" rx="7" fill="#2D6A4F" transform="rotate(8 27 65)"/><rect x="86" y="65" width="14" height="36" rx="7" fill="#2D6A4F" transform="rotate(-12 93 65)"/><circle cx="25" cy="104" r="6.5" fill="#f2c9a0"/><circle cx="96" cy="99" r="6.5" fill="#f2c9a0"/><circle cx="105" cy="83" r="11" fill="#cfe9f7" fill-opacity=".75" stroke="#7F4F24" stroke-width="3.5"/><path d="M97 92L91 101" stroke="#7F4F24" stroke-width="4.5" stroke-linecap="round"/><circle cx="60" cy="38" r="21" fill="#f2c9a0"/><path d="M39 34c4-14 38-14 42 0-8-6-34-6-42 0z" fill="#4a2e19"/><ellipse cx="60" cy="24" rx="33" ry="7" fill="#D9B26F"/><path d="M40 24c0-18 40-18 40 0z" fill="#D9B26F"/><rect x="40" y="19" width="40" height="5" fill="#2D6A4F"/><circle cx="52" cy="40" r="2.8" fill="#222"/><circle cx="68" cy="40" r="2.8" fill="#222"/><path d="M52 49q8 6 16 0" stroke="#7a3b2e" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>`},
+  peneliti:{tag:'Peneliti Ekosistem',name:'Peneliti Cilik',desc:'Teman belajar berkacamata, berjas lab putih, dan membawa buku catatan ekosistem untuk mengamati biotik & abiotik.',
+    svg:`<svg viewBox="0 0 120 165" role="img" aria-label="Peneliti Cilik" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="158" rx="32" ry="5" fill="rgba(0,0,0,.18)"/><rect x="42" y="108" width="15" height="42" rx="4" fill="#2b3a4a"/><rect x="63" y="108" width="15" height="42" rx="4" fill="#2b3a4a"/><rect x="39" y="144" width="21" height="11" rx="5" fill="#1b2631"/><rect x="60" y="144" width="21" height="11" rx="5" fill="#1b2631"/><rect x="34" y="58" width="52" height="58" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/><polygon points="52,58 68,58 60,78" fill="#52B788"/><rect x="42" y="84" width="14" height="12" rx="2" fill="#e2e8f0"/><rect x="20" y="64" width="14" height="36" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" transform="rotate(6 27 64)"/><rect x="86" y="64" width="14" height="36" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" transform="rotate(-10 93 64)"/><circle cx="25" cy="102" r="6.5" fill="#f5d0b5"/><circle cx="96" cy="99" r="6.5" fill="#f5d0b5"/><rect x="92" y="74" width="18" height="22" rx="2" fill="#2D6A4F"/><rect x="95" y="78" width="12" height="3" fill="#b7e4c7"/><circle cx="60" cy="38" r="21" fill="#f5d0b5"/><path d="M38 38c0-20 44-20 44 0-6-10-38-10-44 0z" fill="#3a2618"/><circle cx="51" cy="39" r="7" fill="rgba(255,255,255,.3)" stroke="#1e293b" stroke-width="2.5"/><circle cx="69" cy="39" r="7" fill="rgba(255,255,255,.3)" stroke="#1e293b" stroke-width="2.5"/><line x1="58" y1="39" x2="62" y2="39" stroke="#1e293b" stroke-width="2.5"/><circle cx="51" cy="39" r="2.2" fill="#111"/><circle cx="69" cy="39" r="2.2" fill="#111"/><path d="M54 50q6 4.5 12 0" stroke="#7a3b2e" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`},
+  penjaga:{tag:'Pelindung Hijau',name:'Penjaga Hijau',desc:'Penjaga alam berambut keriting hitam, berkulit sawo matang, membawa ransel dan bibit tanaman hijau.',
+    svg:`<svg viewBox="0 0 120 165" role="img" aria-label="Penjaga Hijau" xmlns="http://www.w3.org/2000/svg"><ellipse cx="60" cy="158" rx="32" ry="5" fill="rgba(0,0,0,.18)"/><circle cx="60" cy="34" r="26" fill="#1f1b18"/><circle cx="38" cy="40" r="10" fill="#1f1b18"/><circle cx="82" cy="40" r="10" fill="#1f1b18"/><rect x="42" y="106" width="15" height="44" rx="5" fill="#5c4033"/><rect x="63" y="106" width="15" height="44" rx="5" fill="#5c4033"/><rect x="39" y="144" width="21" height="11" rx="5" fill="#2e221b"/><rect x="60" y="144" width="21" height="11" rx="5" fill="#2e221b"/><rect x="34" y="58" width="52" height="54" rx="14" fill="#52B788"/><rect x="34" y="92" width="52" height="7" fill="#2D6A4F"/><rect x="20" y="65" width="14" height="35" rx="7" fill="#40916c" transform="rotate(8 27 65)"/><rect x="86" y="65" width="14" height="35" rx="7" fill="#40916c" transform="rotate(-12 93 65)"/><circle cx="25" cy="103" r="6.5" fill="#c68b59"/><circle cx="96" cy="99" r="6.5" fill="#c68b59"/><path d="M97 96V82M97 87c-8-2-9-9 0-8M97 84c7-3 9-8 1-8" stroke="#1b4332" stroke-width="2.5" fill="#74c69d" stroke-linecap="round"/><circle cx="60" cy="39" r="20" fill="#c68b59"/><circle cx="52" cy="40" r="2.6" fill="#1f1b18"/><circle cx="68" cy="40" r="2.6" fill="#1f1b18"/><circle cx="69" cy="46" r="1.4" fill="#3a2314"/><path d="M52 49q8 6 16 0" stroke="#6b3421" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M40 24c4-9 36-9 40 0-8-4-32-4-40 0z" fill="#FFB703"/></svg>`}
+};
+let selectedChar='peneliti';
+try{const sc=localStorage.getItem('ecoquest_char_v1');if(sc&&CHARS[sc])selectedChar=sc;}catch(e){}
+function renderCharUI(){
+  const c=CHARS[selectedChar];
+  $('#activeCharTag').textContent=c.tag;
+  $('#activeCharSvg').innerHTML=c.svg;
+  $('#activeCharName').textContent=c.name;
+  $('#activeCharDesc').textContent=c.desc;
+  $('#charSelector').innerHTML=Object.keys(CHARS).map(id=>`<button type="button" class="char-option ${id===selectedChar?'active':''}" data-char="${id}" aria-pressed="${id===selectedChar}"><div class="char-thumb-svg">${CHARS[id].svg}</div><span class="char-title">${CHARS[id].name}</span></button>`).join('');
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-char]');if(!b)return;
+  selectedChar=b.dataset.char;
+  try{localStorage.setItem('ecoquest_char_v1',selectedChar);}catch(er){}
+  renderCharUI();
+  announce('Karakter dipilih: '+CHARS[selectedChar].name);
+});
+
+/* ================= SETTINGS / A11Y ================= */
+const SKEY='ecoquest_a11y_v1';
+const settings=(()=>{const s={size:1,dys:false,space:false,hc:false,motion:false,tts:false,sfx:true,assign:false,alts:false};try{s.motion=matchMedia('(prefers-reduced-motion: reduce)').matches;Object.assign(s,JSON.parse(localStorage.getItem(SKEY)||'{}'));}catch(e){}return s;})();
+function applySettings(){
+  document.documentElement.style.fontSize=[14,16,19,23][settings.size]+'px';
+  const b=document.body;
+  b.classList.toggle('dys',settings.dys);b.classList.toggle('space',settings.space);b.classList.toggle('hc',settings.hc);
+  b.classList.toggle('rm',settings.motion);b.classList.toggle('alts',settings.alts);
+  try{localStorage.setItem(SKEY,JSON.stringify(settings));}catch(e){}
+}
+function speak(t){if(!settings.tts||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u);}catch(e){}}
+function announce(t){const l=$('#live');l.textContent='';setTimeout(()=>{l.textContent=t;},40);speak(t);}
+function toast(msg,type='info'){
+  const box=$('#toasts');const t=document.createElement('div');t.className='toast '+type;
+  t.innerHTML=icon(type==='success'?'check':type==='error'?'x':'info')+'<span>'+esc(msg)+'</span>';
+  box.appendChild(t);while(box.children.length>4)box.firstChild.remove();
+  speak(msg);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320);},4500);
+}
+let ACTX=null;
+function playSfx(type){
+  if(!settings.sfx)return;
+  try{
+    if(!ACTX)ACTX=new (window.AudioContext||window.webkitAudioContext)();
+    if(ACTX.state==='suspended')ACTX.resume();
+    const now=ACTX.currentTime;
+    const tone=(freq,dur,delay=0,vol=.08,wave='sine')=>{const o=ACTX.createOscillator(),g=ACTX.createGain();o.type=wave;o.frequency.setValueAtTime(freq,now+delay);g.gain.setValueAtTime(vol,now+delay);g.gain.exponentialRampToValueAtTime(.001,now+delay+dur);o.connect(g);g.connect(ACTX.destination);o.start(now+delay);o.stop(now+delay+dur);};
+    if(type==='xp'){tone(660,.12,0,.08);tone(880,.18,.08,.08);}
+    else if(type==='drop'){tone(420,.08,0,.06,'triangle');tone(540,.08,.05,.05,'triangle');}
+    else if(type==='win'){tone(523,.14,0,.08);tone(659,.14,.12,.08);tone(784,.28,.24,.1);tone(1046,.32,.38,.09);}
+    else if(type==='err'){tone(220,.15,0,.07,'sawtooth');tone(175,.18,.12,.06,'sawtooth');}
+  }catch(e){}
+}
+function syncSfxBtn(){
+  const b=$('#sfxTopBtn');if(!b)return;
+  b.setAttribute('aria-pressed',settings.sfx?'true':'false');
+  b.setAttribute('aria-label',settings.sfx?'Suara efek game aktif':'Suara efek game mati');
+  b.innerHTML=icon(settings.sfx?'vol':'volx')+' SFX';
+}
+
+/* ================= MODAL ================= */
+const Modal={el:null,prev:null,onClose:null,dismiss:true,
+  open(html,o={}){
+    this.close();
+    const ov=document.createElement('div');ov.className='overlay';
+    ov.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">'+html+'</div>';
+    document.body.appendChild(ov);this.el=ov;this.prev=document.activeElement;this.onClose=o.onClose||null;this.dismiss=o.dismissible!==false;
+    hydrate(ov);const m=$('.modal',ov);m.focus();
+    const t=$('#mTitle',ov);if(t)announce(t.textContent);
+    ov.addEventListener('mousedown',e=>{if(e.target===ov&&this.dismiss)this.close();});
+  },
+  close(){
+    if(!this.el)return;const cb=this.onClose;this.onClose=null;
+    this.el.remove();this.el=null;
+    if(this.prev&&this.prev.focus&&document.contains(this.prev))try{this.prev.focus();}catch(e){}
+    if(cb)cb();
+  }};
+document.addEventListener('keydown',e=>{
+  if(!Modal.el)return;
+  if(e.key==='Escape'&&Modal.dismiss){Modal.close();return;}
+  if(e.key==='Tab'){
+    const f=$$('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])',Modal.el).filter(x=>!x.disabled&&x.offsetParent!==null);
+    if(!f.length)return;const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}
+  }
+});
+
+/* ================= IMAGES (Wikipedia + Wikimedia Commons) ================= */
+const IMG={
+  eutro:{w:'Eutrophication',q:'eutrophication algal bloom pond green water',alt:'Foto kolam yang airnya hijau pekat karena ledakan alga (eutrofikasi)'},
+  drought:{w:'Drought',q:'drought dry cracked soil farmland crops',alt:'Foto lahan pertanian kering dengan tanah retak dan tanaman layu'},
+  worm:{w:'Earthworm',q:'earthworm on soil',alt:'Foto cacing tanah di atas tanah gembur dan lembap'},
+  fish:{w:'Koi',q:'koi carp fish swimming pond',alt:'Foto ikan air tawar berenang di kolam'},
+  water:{w:'Pond',q:'clear pond water surface',alt:'Foto permukaan air kolam jernih'},
+  tree:{w:'Oak',q:'large old tree single field',alt:'Foto pohon besar dengan tajuk rindang'},
+  stone:{w:'Pebble',q:'smooth river stones pebbles stream',alt:'Foto batu kali halus di tepi aliran air'},
+  sun:{w:'Sunbeam',q:'sunbeams through forest trees',alt:'Foto berkas cahaya matahari menembus sela pepohonan'},
+  bird:{w:'House_sparrow',q:'house sparrow bird perched',alt:'Foto burung bertengger di ranting'},
+  fungus:{w:'Mushroom',q:'mushrooms fungi forest floor',alt:'Foto jamur tumbuh di lantai hutan'},
+  grass:{w:'Meadow',q:'green grass meadow',alt:'Foto hamparan rumput hijau'},
+  water2:{w:'Stream',q:'flowing stream water',alt:'Foto aliran air sungai'},
+  stone2:{w:'Boulder',q:'large rock boulder',alt:'Foto batu besar'},
+  soil:{w:'Humus',q:'fertile garden soil humus',alt:'Foto tanah subur berwarna gelap'},
+  air:{w:'Cumulus_cloud',q:'cumulus clouds blue sky',alt:'Foto langit biru dengan awan, menggambarkan udara'},
+  sun2:{w:'Sunlight',q:'sun rays sunlight sky',alt:'Foto sinar matahari di langit'},
+  tree2:{w:'Tree',q:'green tree leaves forest',alt:'Foto pohon hijau berdaun lebat'},
+  healthy:{w:'Seedling',q:'healthy green plant seedling leaves',alt:'Foto tanaman hijau segar'},
+  wilted:{w:'Wilting',q:'wilted plant drought dry leaves',alt:'Foto tanaman layu kering'},
+  human:{w:'Hiking',q:'person hiking nature trail forest',alt:'Foto manusia beraktivitas di alam'},
+  bacteria:{w:'Soil_microbiology',q:'bacteria microscope colony',alt:'Foto mikroorganisme bakteri di bawah mikroskop'},
+  temp:{w:'Soil_moisture',q:'thermometer soil garden',alt:'Foto ilustrasi suhu dan kelembapan tanah'},
+  moon:{w:'Full_moon',q:'full moon night sky',alt:'Foto cahaya bulan di langit malam'}
+};
+const imgCache={};
+function findPhoto(q,wikiTitle){
+  const ck=wikiTitle||q;
+  if(imgCache[ck])return imgCache[ck];
+  try{const c=sessionStorage.getItem('eqimg2:'+ck);if(c){const o=JSON.parse(c);imgCache[ck]=Promise.resolve(o);return imgCache[ck];}}catch(e){}
+  const tryWiki=wikiTitle
+    ? fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(wikiTitle))
+        .then(r=>r.ok?r.json():null)
+        .then(j=>j&&j.thumbnail&&j.thumbnail.source?{src:j.thumbnail.source,page:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||('https://en.wikipedia.org/wiki/'+encodeURIComponent(wikiTitle)),title:j.title||wikiTitle,via:'Wikipedia'}:null)
+        .catch(()=>null)
+    : Promise.resolve(null);
+  const tryCommons=()=>fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=640')
+    .then(r=>r.json()).then(j=>{
+      const pages=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index);
+      for(const pg of pages){const ii=pg.imageinfo&&pg.imageinfo[0];if(ii&&/^image\/(jpeg|png|webp)$/.test(ii.mime)&&ii.width>=400&&ii.thumburl)return{src:ii.thumburl,page:ii.descriptionurl,title:pg.title.replace(/^File:/,''),via:'Wikimedia Commons'};}
+      return null;
+    }).catch(()=>null);
+  const p=tryWiki.then(res=>res||tryCommons()).then(o=>{if(o){try{sessionStorage.setItem('eqimg2:'+ck,JSON.stringify(o));}catch(e){}}return o;});
+  imgCache[ck]=p;return p;
+}
+function miniThumb(key){const d=IMG[key];return d?`<span class="mthumb"><img data-q="${esc(d.q)}" data-w="${esc(d.w||'')}" alt="${esc(d.alt)}" loading="lazy"></span>`:'';}
+function fallbackSvg(){
+  const s='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="100%" height="100%" fill="#dcefe3"/><text x="50%" y="46%" text-anchor="middle" font-family="Arial" font-size="22" fill="#2D6A4F">Foto Wikimedia Commons</text><text x="50%" y="58%" text-anchor="middle" font-family="Arial" font-size="18" fill="#2D6A4F">tidak dapat dimuat (periksa koneksi)</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+}
+function photo(key,cls=''){const d=IMG[key];return `<span class="ph ${cls}"><img data-q="${esc(d.q)}" data-w="${esc(d.w||'')}" alt="${esc(d.alt)}" loading="lazy"><span class="credit">Foto: Wikipedia / Wikimedia Commons</span><span class="altcap">Deskripsi gambar: ${esc(d.alt)}</span></span>`;}
+function hydrate(root,force){
+  $$('img[data-q]'+(force?'':':not([data-done])'),root).forEach(img=>{
+    img.dataset.done='1';
+    const fail=()=>{img.onerror=null;img.src=fallbackSvg();const c=img.parentNode.querySelector('.credit');if(c)c.textContent='Foto belum termuat (cek koneksi lalu klik Muat Ulang Foto)';};
+    findPhoto(img.dataset.q,img.dataset.w||'').then(r=>{
+      if(!r){fail();return;}img.onerror=fail;img.src=r.src;img.title=r.title;
+      const c=img.parentNode.querySelector('.credit');if(c)c.innerHTML='Foto: <a href="'+esc(r.page)+'" target="_blank" rel="noopener">'+esc(r.via||'Wikipedia')+'</a>';
+    });
+  });
+}
+function reloadPhotos(scope){Object.keys(imgCache).forEach(k=>delete imgCache[k]);hydrate(scope||document,true);toast('Memuat ulang foto dari Wikipedia & Wikimedia Commons...','info');}
+function setHTML(el,html){el.innerHTML=html;hydrate(el);}
+
+/* ================= STATE ================= */
+let ST=null,CUR='orient';const TAB={1:'A',2:'A',3:'A',4:'A'};
+const LEVELS={
+ 1:{title:'THE LOST EXPLORER',sub:'Eksplorasi Ekosistem',tabs:['Eksplorasi Dunia 2D','Tabel Pengamatan Lapangan'],
+    guide:['Apa saja yang kamu lihat di sekitar kolam? Mana yang tumbuh, bergerak, atau bernapas?','Apa tanda yang membedakan benda hidup dan benda tak hidup saat kamu mengamatinya?','Mengapa makhluk hidup di tempat itu membutuhkan air, cahaya, dan tanah?']},
+ 2:{title:'NATURE CLASSIFIER',sub:'Klasifikasi Komponen Biotik dan Abiotik',tabs:['Klasifikasi Foto (Seret dan Lepas)','Kuis Pemahaman HOTS'],
+    guide:['Ciri apa saja yang dimiliki makhluk hidup (tumbuh, bernapas, berkembang biak, merespons rangsang)?','Apakah benda yang bergerak atau menopang kehidupan otomatis tergolong makhluk hidup?','Bagaimana kamu memutuskan sesuatu itu biotik jika ia tidak tampak bergerak?']},
+ 3:{title:'THE CONNECTION',sub:'Menemukan Hubungan Antarkomponen',tabs:['Pasangkan Biotik dan Abiotik','Susun Diagram Ekosistem Tumbuhan'],
+    guide:['Apa yang dibutuhkan setiap makhluk hidup agar proses hidupnya (fotosintesis, respirasi, penguraian) berjalan?','Jika satu faktor abiotik hilang, proses apa yang terganggu lebih dulu?','Bagaimana tumbuhan memperoleh bahan baku fotosintesis dan dari mana asalnya?']},
+ 4:{title:'ECOSYSTEM GUARDIAN',sub:'Analisis Perubahan Lingkungan',tabs:['Simulasi Perubahan Lingkungan','Analisis Dampak dan Kesimpulan'],
+    guide:['Bandingkan data Kondisi A dan B. Angka apa yang berubah paling drastis dan mengapa?','Apa yang terjadi pada produsen lebih dulu, lalu pada konsumen dan pengurai?','Bagaimana kamu menjelaskan hubungan sebab-akibat dari kekeringan sampai layunya tanaman?']}
+};
+function newState(profile,key){const lv={};for(let i=1;i<=4;i++)lv[i]={partA:null,partB:null,draft:{},done:false,stars:0};lv[1].found={};return{key,profile,levels:lv,lkpd:{esai:['','','','',''],kesimpulan:'',refleksi:''},badge:false,created:Date.now()};}
+function save(){if(!ST)return;try{localStorage.setItem(ST.key,JSON.stringify(ST));}catch(e){toast('Penyimpanan otomatis gagal.','error');}}
+function makeKey(p){return 'ecoquest_v1_'+norm(p.nama).replace(/\s/g,'_')+'|'+String(p.absen).trim()+'|'+norm(p.kelas).replace(/\s/g,'_');}
+function xpOf(n){const l=ST.levels[n];let x=0;if(n===1)x+=Object.keys(l.found).length*20;else if(l.partA)x+=l.partA.xp||0;if(l.partB)x+=l.partB.xp||0;return x;}
+function totalXP(){let x=0;for(let i=1;i<=4;i++)x+=xpOf(i);return x;}
+function partsDone(){let c=0;for(let i=1;i<=4;i++){if(ST.levels[i].partA)c++;if(ST.levels[i].partB)c++;}return c;}
+function progressPct(){return ST?Math.round(partsDone()/8*100):0;}
+function unlocked(n){return n===1||(ST&&ST.levels[n-1].done);}
+function allDone(){return ST&&[1,2,3,4].every(i=>ST.levels[i].done);}
+function levelAcc(n){const l=ST.levels[n];let s=0,m=0;[l.partA,l.partB].forEach(p=>{if(p&&p.max){s+=p.score;m+=p.max;}});return m?s/m:0;}
+function starsFor(a){return a>=.9?3:a>=.7?2:1;}
+function starsHTML(n){let h='<span class="stars" role="img" aria-label="'+n+' dari 3 bintang">';for(let i=1;i<=3;i++)h+=icon('star',i<=n?'':'off');return h+'</span>';}
+function updateHud(){
+  const hud=$('#hud');hud.hidden=!ST;if(!ST)return;
+  $('#hudName').innerHTML=icon('user')+' '+esc(ST.profile.nama);
+  $('#hudXp').textContent=totalXP()+' XP';
+  const p=progressPct();$('#hudBarI').style.width=p+'%';$('#hudPct').textContent=p+'%';$('#hudBar').setAttribute('aria-valuenow',p);
+}
+
+/* ================= CONFIRM (dua klik) ================= */
+const CONFIRM={},PRECHECK={};
+const confirmBtn=(action,label='Submit Jawaban')=>`<button type="button" class="btn btn-primary js-confirm" data-action="${action}" data-label="${esc(label)}">${icon('check')}<span class="lbl">${esc(label)}</span></button>`;
+function disarm(b){b.dataset.armed='0';b.classList.remove('armed');const l=$('.lbl',b);if(l)l.textContent=b.dataset.label;}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.js-confirm');if(!b)return;
+  const a=b.dataset.action;
+  if(b.dataset.armed==='1'){clearTimeout(b._t);disarm(b);CONFIRM[a](b);return;}
+  if(PRECHECK[a]&&!PRECHECK[a]())return;
+  b.dataset.armed='1';b.classList.add('armed');$('.lbl',b).textContent='Klik Sekali Lagi untuk Mengunci Jawaban';
+  toast('Klik sekali lagi untuk mengunci jawaban. Setelah dikunci, jawaban tidak dapat diubah.','warn');
+  b._t=setTimeout(()=>disarm(b),7000);
+});
+
+/* ================= NAVIGASI ================= */
+const TITLE={orient:'Orientasi Masalah',identity:'Identitas Explorer',map:'Peta Eco Quest',l1:'Level 1 The Lost Explorer',l2:'Level 2 Nature Classifier',l3:'Level 3 The Connection',l4:'Level 4 Ecosystem Guardian',lkpd:'LKPD Akhir'};
+function go(p){
+  Modal.close();
+  if(p!=='orient'&&p!=='identity'&&!ST){toast('Isi identitas Explorer terlebih dahulu.','warn');p='identity';}
+  const m=/^l(\d)$/.exec(p);
+  if(m&&!unlocked(+m[1])){toast('Level ini masih terkunci. Selesaikan level sebelumnya 100% terlebih dahulu.','warn');return;}
+  if(p==='lkpd'&&!allDone()){toast('LKPD Akhir terbuka setelah keempat level tuntas.','warn');return;}
+  stopG1();CUR=p;
+  $$('.page').forEach(s=>{s.hidden=s.id!=='page-'+p;});
+  if(p==='map')renderMap();else if(m)renderLevel(+m[1]);else if(p==='lkpd')renderLKPD();
+  updateHud();window.scrollTo(0,0);
+  const h=$('#page-'+p+' h1, #page-'+p+' h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+  announce('Halaman: '+TITLE[p]);
+}
+document.addEventListener('click',e=>{
+  const n=e.target.closest('[data-nav]');if(n){e.preventDefault();go(n.dataset.nav);return;}
+  if(e.target.closest('[data-close]')){Modal.close();return;}
+  const tg=e.target.closest('[data-tab-go]');if(tg){openTab(curN(),tg.dataset.tabGo);return;}
+});
+const curN=()=>+CUR.slice(1);
+
+/* ================= HALAMAN 1 & 2 ================= */
+function renderOrient(){
+  const cards=[
+   {k:'eutro',t:'Eutrofikasi dan Kematian Ikan',p:'Air kolam melimpah, tetapi ikan mati mengapung. Padahal air tidak berkurang. Hubungkan jumlah oksigen terlarut (abiotik) dengan ikan dan tumbuhan air (biotik): apa yang sebenarnya hilang dari air itu?'},
+   {k:'drought',t:'Kekeringan Ekstrem di Lahan Pertanian',p:'Setelah berbulan-bulan tanpa hujan, tanah retak dan tanaman layu. Bagaimana hilangnya air dan kelembapan tanah menghentikan proses hidup tumbuhan, dan siapa yang ikut terdampak sesudahnya?'},
+   {k:'worm',t:'Cacing Tanah dan Dekomposer di Lantai Hutan',p:'Daun gugur tidak menumpuk selamanya. Ada organisme tak terlihat yang bekerja. Bagaimana hubungan timbal balik antara pengurai dan struktur serta kesuburan tanah?'}];
+  setHTML($('#orientCards'),cards.map((c,i)=>`<article class="card"><p class="eyebrow">Fenomena ${i+1}</p>${photo(c.k,'md')}<h2 style="margin-top:.6rem">${c.t}</h2><p>${c.p}</p></article>`).join(''));
+}
+function validateIdentity(e){
+  e.preventDefault();
+  const v={nama:$('#fNama').value.trim(),absen:$('#fAbsen').value.trim(),kelas:$('#fKelas').value.trim(),sekolah:$('#fSekolah').value.trim(),char:selectedChar};
+  const errs={Nama:v.nama.length<3?'Nama lengkap minimal 3 huruf.':'',Absen:!/^\d{1,2}$/.test(v.absen)||+v.absen<1?'Nomor absen harus angka 1 sampai 99.':'',Kelas:!v.kelas?'Kelas wajib diisi.':'',Sekolah:v.sekolah.length<3?'Nama sekolah wajib diisi.':''};
+  let first=null;
+  Object.keys(errs).forEach(k=>{$('#e'+k).textContent=errs[k];const f=$('#f'+k);f.setAttribute('aria-invalid',errs[k]?'true':'false');if(errs[k]&&!first)first=f;});
+  if(first){first.focus();toast('Lengkapi identitas dengan benar terlebih dahulu.','error');return;}
+  const key=makeKey(v);let loaded=null;
+  try{loaded=JSON.parse(localStorage.getItem(key)||'null');}catch(er){}
+  if(loaded&&loaded.levels){ST=loaded;ST.profile=v;toast('Selamat datang kembali, '+v.nama+'. Kemajuanmu dilanjutkan.','success');}
+  else{ST=newState(v,key);toast('Halo, '+v.nama+'. Ekspedisi dimulai.','success');}
+  save();go('map');
+}
+
+/* ================= PETA 2.5D ================= */
+const MAP_POS=[{left:'17%',top:'84%'},{left:'39%',top:'61%'},{left:'61%',top:'75%'},{left:'79%',top:'41%'}];
+function renderMap(){
+  const p=progressPct();
+  const nodes=[1,2,3,4].map((n,i)=>{
+    const l=ST.levels[n],st=l.done?'done':unlocked(n)?'open':'lock';
+    const txt=st==='done'?'Selesai':st==='open'?'Mulai':'Terkunci';
+    return `<button type="button" class="map-node node-${st}" style="left:${MAP_POS[i].left};top:${MAP_POS[i].top}" data-nav="l${n}" aria-label="Level ${n} ${LEVELS[n].title}, ${txt}, ${l.stars} dari 3 bintang">
+      <div class="node-circle"><span class="num">${st==='lock'?icon('lock'):n}</span><span class="sub">${txt}</span></div>
+      <div class="node-label">${LEVELS[n].title}</div></button>`;
+  }).join('');
+  const svg=`<svg class="map-svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Peta petualangan 2.5D dengan pegunungan berlapis, danau beriak, pepohonan, dan jalur berliku ke 4 level">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#69b9ea"/><stop offset="55%" stop-color="#b4e2f7"/><stop offset="100%" stop-color="#eaf7fd"/></linearGradient>
+      <radialGradient id="sunGlowGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff4b8"/><stop offset="50%" stop-color="#ffd15c" stop-opacity=".55"/><stop offset="100%" stop-color="#ffd15c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="mtnLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9ad0a9"/><stop offset="100%" stop-color="#6ea884"/></linearGradient>
+      <linearGradient id="mtnDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#689f7c"/><stop offset="100%" stop-color="#487c5d"/></linearGradient>
+      <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8d5c2"/><stop offset="100%" stop-color="#88bea6"/></linearGradient>
+      <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#76c58f"/><stop offset="100%" stop-color="#4b9c68"/></linearGradient>
+      <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ea26c"/><stop offset="100%" stop-color="#2e7849"/></linearGradient>
+      <linearGradient id="hill3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f7048"/><stop offset="100%" stop-color="#1e4e31"/></linearGradient>
+      <linearGradient id="pathGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9b6637"/><stop offset="50%" stop-color="#825128"/><stop offset="100%" stop-color="#6a401f"/></linearGradient>
+      <radialGradient id="lakeGrad" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#5cc5f8"/><stop offset="65%" stop-color="#1b82cb"/><stop offset="100%" stop-color="#0f5c96"/></radialGradient>
+    </defs>
+    <rect width="1200" height="675" fill="url(#skyGrad)"/>
+    <circle class="sun-glow" cx="185" cy="72" r="95" fill="url(#sunGlowGrad)"/><circle cx="185" cy="72" r="40" fill="#ffdf6b"/>
+    <g class="cloud-slow" opacity=".9"><ellipse cx="0" cy="110" rx="58" ry="22" fill="#fff"/><ellipse cx="32" cy="96" rx="40" ry="20" fill="#fff"/><ellipse cx="-30" cy="100" rx="34" ry="18" fill="#fff"/></g>
+    <g class="cloud-fast" opacity=".82"><ellipse cx="0" cy="175" rx="46" ry="16" fill="#fff"/><ellipse cx="26" cy="164" rx="30" ry="15" fill="#fff"/></g>
+    <polygon points="40,460 280,190 520,460" fill="url(#mtnFar)" opacity=".7"/><polygon points="730,480 960,165 1190,480" fill="url(#mtnFar)" opacity=".75"/>
+    <g><polygon points="10,480 260,175 260,480" fill="url(#mtnLight)"/><polygon points="260,175 510,480 260,480" fill="url(#mtnDark)"/><polygon points="215,230 260,175 305,230 278,220 260,236 242,218" fill="#e9f6f0" opacity=".85"/>
+    <polygon points="310,495 570,125 570,495" fill="url(#mtnLight)"/><polygon points="570,125 830,495 570,495" fill="url(#mtnDark)"/><polygon points="518,198 570,125 622,198 592,186 570,206 548,185" fill="#f3fbf7" opacity=".9"/>
+    <polygon points="690,495 940,195 940,495" fill="url(#mtnLight)"/><polygon points="940,195 1190,495 940,495" fill="url(#mtnDark)"/><polygon points="895,250 940,195 985,250 960,240 940,256 918,240" fill="#e9f6f0" opacity=".82"/></g>
+    <rect x="0" y="340" width="1200" height="160" fill="url(#skyGrad)" opacity=".22"/>
+    <path d="M0,455 Q230,350 480,430 T980,415 T1200,450 L1200,675 L0,675 Z" fill="url(#hill1)"/>
+    <path d="M0,505 Q310,430 620,515 T1200,475 L1200,675 L0,675 Z" fill="url(#hill2)"/>
+    <path d="M0,575 Q300,505 640,595 T1200,545 L1200,675 L0,675 Z" fill="url(#hill3)"/>
+    <path d="M204,567 C310,490 390,420 468,412 C560,404 650,520 732,506 C820,490 890,390 948,277" fill="none" stroke="rgba(18,45,30,.28)" stroke-width="44" stroke-linecap="round" transform="translate(0,8)"/>
+    <path d="M204,567 C310,490 390,420 468,412 C560,404 650,520 732,506 C820,490 890,390 948,277" fill="none" stroke="url(#pathGrad)" stroke-width="36" stroke-linecap="round"/>
+    ${ST.levels[1].done?'<path d="M204,567 C310,490 390,420 468,412" fill="none" stroke="#1e7b4b" stroke-width="36" stroke-linecap="round"/>':''}
+    ${ST.levels[2].done?'<path d="M468,412 C560,404 650,520 732,506" fill="none" stroke="#1e7b4b" stroke-width="36" stroke-linecap="round"/>':''}
+    ${ST.levels[3].done?'<path d="M732,506 C820,490 890,390 948,277" fill="none" stroke="#1e7b4b" stroke-width="36" stroke-linecap="round"/>':''}
+    <path d="M204,567 C310,490 390,420 468,412 C560,404 650,520 732,506 C820,490 890,390 948,277" fill="none" stroke="rgba(255,255,255,.82)" stroke-width="5" stroke-dasharray="10 16" stroke-linecap="round"/>
+    <g transform="translate(865,628)"><ellipse cx="0" cy="0" rx="158" ry="52" fill="#0d4b7a" opacity=".55"/><ellipse cx="0" cy="-4" rx="148" ry="46" fill="url(#lakeGrad)"/><ellipse class="ripple" cx="-10" cy="-6" rx="90" ry="22" fill="none" stroke="#bfeaff" stroke-width="3"/><ellipse class="ripple delay" cx="18" cy="2" rx="64" ry="15" fill="none" stroke="#dff5ff" stroke-width="2"/></g>
+    <g class="tree-sway"><ellipse cx="145" cy="542" rx="28" ry="8" fill="#12301f" opacity=".35"/><rect x="139" y="502" width="12" height="40" rx="4" fill="#6b4226"/><circle cx="145" cy="485" r="28" fill="#1f5a38"/><circle cx="136" cy="476" r="20" fill="#2d7a4d"/><circle cx="130" cy="469" r="10" fill="#46a36b" opacity=".85"/></g>
+    <g class="tree-sway delay-1"><ellipse cx="305" cy="616" rx="34" ry="9" fill="#10291a" opacity=".38"/><rect x="298" y="572" width="14" height="44" rx="4" fill="#5e381e"/><circle cx="305" cy="552" r="34" fill="#194a2e"/><circle cx="294" cy="542" r="24" fill="#266b43"/><circle cx="288" cy="534" r="12" fill="#3f9160" opacity=".85"/></g>
+    <g class="tree-sway delay-2"><ellipse cx="585" cy="465" rx="25" ry="7" fill="#12301f" opacity=".32"/><rect x="580" y="428" width="10" height="36" rx="3" fill="#6b4226"/><circle cx="585" cy="412" r="24" fill="#1e5436"/><circle cx="578" cy="405" r="17" fill="#2e7a4f"/><circle cx="573" cy="399" r="9" fill="#4ca871" opacity=".85"/></g>
+    <g class="tree-sway"><ellipse cx="1055" cy="560" rx="32" ry="9" fill="#10291a" opacity=".38"/><rect x="1048" y="514" width="14" height="46" rx="4" fill="#5e381e"/><circle cx="1055" cy="494" r="32" fill="#18472d"/><circle cx="1044" cy="484" r="22" fill="#286e46"/><circle cx="1038" cy="476" r="11" fill="#449967" opacity=".85"/></g>
+  </svg>`;
+  const cards=[1,2,3,4].map(n=>{
+    const l=ST.levels[n],st=l.done?'done':unlocked(n)?'open':'lock';
+    const label=st==='done'?'Selesai':st==='open'?'Terbuka':'Terkunci';
+    return `<article class="card"><span class="chip-st st-${st}">${icon(st==='done'?'check':st==='open'?'play':'lock')} ${label}</span>
+      <h3 style="margin-top:.5rem">Level ${n}: ${LEVELS[n].title}</h3><p>${LEVELS[n].sub}</p>
+      <p>${starsHTML(l.stars)} &nbsp; <strong>${xpOf(n)} XP</strong></p>
+      <button class="btn ${st==='open'?'btn-primary':''}" data-nav="l${n}" ${st==='lock'?'aria-disabled="true"':''}>${st==='done'?'Tinjau Level':st==='open'?'Masuk Level':'Terkunci'}</button></article>`;
+  }).join('');
+  setHTML($('#page-map'),`<h1>Peta Eco Quest</h1>
+   <div class="card"><div class="progress" role="progressbar" aria-label="Progres keseluruhan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div>
+   <p style="margin:.4rem 0 0"><strong>${p}%</strong> misi selesai. Total <strong>${totalXP()} XP</strong>. Teman Belajar: <strong>${esc(CHARS[selectedChar].name)}</strong>.</p></div>
+   <div class="map-frame">${svg}${nodes}</div>
+   <div class="lvcards">${cards}</div>
+   <div class="card" style="margin-top:1rem"><h2>${icon('trophy')} Lencana</h2>
+     <p><span class="chip-st ${ST.badge?'st-done':'st-lock'}">${icon(ST.badge?'check':'lock')} Master Eco Guardian</span> ${ST.badge?'Kamu telah menuntaskan keempat level.':'Selesaikan keempat level untuk meraihnya.'}</p>
+     ${allDone()?'<button class="btn btn-primary" data-nav="lkpd">Buka LKPD Akhir '+icon('right')+'</button>':''}</div>`);
+}
+
+/* ================= FRAME LEVEL ================= */
+const RENDER={};
+function renderLevel(n){
+  const m=LEVELS[n];
+  setHTML($('#page-l'+n),`<div class="lvl-head"><button class="btn btn-ghost" data-nav="map">${icon('left')} Peta</button>
+   <div><p class="eyebrow">Level ${n}</p><h2>${m.title}</h2><p>${m.sub}</p></div></div>
+   <details class="scaffold"><summary>Pertanyaan Pemandu (Scaffolding)</summary><ol>${m.guide.map(g=>'<li>'+g+'</li>').join('')}</ol></details>
+   <div class="tabs" role="tablist" aria-label="Aktivitas level ${n}">
+    <button role="tab" id="tab-${n}A" data-tab="A" aria-controls="panel-${n}A">A. ${m.tabs[0]}</button>
+    <button role="tab" id="tab-${n}B" data-tab="B" aria-controls="panel-${n}B"><span class="lockic"></span>B. ${m.tabs[1]}</button></div>
+   <div role="tabpanel" id="panel-${n}A" aria-labelledby="tab-${n}A"></div>
+   <div role="tabpanel" id="panel-${n}B" aria-labelledby="tab-${n}B" hidden></div>`);
+  $$('#page-l'+n+' [role=tab]').forEach(b=>{
+    b.addEventListener('click',()=>openTab(n,b.dataset.tab));
+    b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const t=b.dataset.tab==='A'?'B':'A';openTab(n,t);$('#tab-'+n+t).focus();}});
+  });
+  const l=ST.levels[n];openTab(n,(l.partA&&!l.partB)?'B':'A');
+}
+function refreshTabs(n){const ok=!!ST.levels[n].partA;const b=$('#tab-'+n+'B');if(!b)return;b.setAttribute('aria-disabled',ok?'false':'true');$('.lockic',b).innerHTML=ok?'':icon('lock')+' ';}
+function openTab(n,t){
+  if(t==='B'&&!ST.levels[n].partA){toast('Selesaikan Aktivitas A terlebih dahulu sebelum membuka Aktivitas B.','warn');return;}
+  stopG1();TAB[n]=t;
+  $$('#page-l'+n+' [role=tab]').forEach(b=>{const on=b.dataset.tab===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});
+  ['A','B'].forEach(x=>{$('#panel-'+n+x).hidden=x!==t;});
+  refreshTabs(n);RENDER[n+t]();
+}
+function resultList(rows){
+  return '<ul class="res">'+rows.map(r=>`<li class="res-item ${r.ok?'ok':'bad'}">${icon(r.ok?'check':'x')} <strong class="${r.ok?'o':'b'}">${r.ok?'Benar':'Salah'}</strong> - ${esc(r.item)}: jawabanmu <em>${esc(r.ans||'(kosong)')}</em>${r.ok?'':'; seharusnya <em>'+esc(r.key)+'</em>'}.${r.why?'<br><span>'+esc(r.why)+'</span>':''}</li>`).join('')+'</ul>';
+}
+function checkLevelDone(n){
+  const l=ST.levels[n];if(l.done||!l.partA||!l.partB)return;
+  l.done=true;l.stars=starsFor(levelAcc(n));if(n===4)ST.badge=true;
+  save();updateHud();confetti();
+  const acc=Math.round(levelAcc(n)*100);
+  let html=`<h2 id="mTitle">Level ${n} Selesai!</h2><div class="starsbig">${starsHTML(l.stars)}</div><p style="text-align:center">Akurasi <strong>${acc}%</strong> - total <strong>${xpOf(n)} XP</strong> di level ini.</p>`;
+  if(n===4)html+=`<div style="text-align:center"><svg viewBox="0 0 120 140" width="130" role="img" aria-label="Lencana Master Eco Guardian"><path d="M60 6l48 16v40c0 36-22 62-48 74C34 124 12 98 12 62V22z" fill="#2D6A4F" stroke="#FFB703" stroke-width="6"/><path d="M84 38C54 38 38 54 38 74c0 6 3 11 8 14 0-16 10-28 28-35-12 9-17 19-18 31 22 0 36-18 28-46z" fill="#B7E4C7"/></svg><h3>Lencana Master Eco Guardian diraih!</h3></div><p>Seluruh stasiun tuntas. LKPD Akhir kini terbuka.</p><div class="actions"><button class="btn btn-primary" data-nav="lkpd">Buka LKPD Akhir</button><button class="btn" data-nav="map">Kembali ke Peta</button></div>`;
+  else html+=`<p style="text-align:center">Level ${n+1} kini terbuka.</p><div class="actions"><button class="btn btn-primary" data-nav="map">Kembali ke Peta</button></div>`;
+  Modal.open(html,{dismissible:false});
+}
+function completePart(n,part,data,msg){ST.levels[n]['part'+part]=data;delete ST.levels[n].draft[part];save();updateHud();refreshTabs(n);playSfx('drop');toast(msg,'success');}
+function confetti(){
+  playSfx('win');if(settings.motion)return;
+  const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#2D6A4F','#52B788','#0077B6','#FFB703','#7F4F24','#ffffff'];
+  const ps=Array.from({length:150},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
+  let f=0;(function step(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);x.restore();});if(++f<190)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height);})();
+}
+
+/* ================= DRAG & DROP BERSAMA ================= */
+const DROPS={};let drag=null,lastDrag=0,lastAssign=0;const SEL={ctx:null,id:null};
+document.addEventListener('pointerdown',e=>{
+  if(settings.assign||(e.button!==undefined&&e.button>0))return;
+  const h=e.target.closest('[data-drag-handle]');if(!h||h.disabled)return;
+  const card=h.closest('[data-drag-id]');if(!card||card.classList.contains('locked'))return;
+  drag={card,id:card.dataset.dragId,ctx:card.dataset.dragCtx,sx:e.clientX,sy:e.clientY,ghost:null,moved:false};
+});
+function zoneAt(x,y,ctx){return document.elementsFromPoint(x,y).find(el=>el.dataset&&el.dataset.dropCtx===ctx);}
+document.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  if(!drag.moved){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<7)return;drag.moved=true;const r=drag.card.getBoundingClientRect();const g=drag.card.cloneNode(true);g.classList.add('ghost');g.style.width=r.width+'px';document.body.appendChild(g);drag.ghost=g;drag.card.classList.add('dragging');}
+  drag.ghost.style.left=(e.clientX-30)+'px';drag.ghost.style.top=(e.clientY-30)+'px';
+  $$('.hot').forEach(z=>z.classList.remove('hot'));const z=zoneAt(e.clientX,e.clientY,drag.ctx);if(z)z.classList.add('hot');
+  e.preventDefault();
+},{passive:false});
+function endDrag(e,cancel){
+  if(!drag)return;const d=drag;drag=null;if(!d.moved)return;
+  lastDrag=Date.now();if(d.ghost)d.ghost.remove();d.card.classList.remove('dragging');$$('.hot').forEach(z=>z.classList.remove('hot'));
+  if(cancel)return;const z=zoneAt(e.clientX,e.clientY,d.ctx);if(z)DROPS[d.ctx](d.id,z.dataset.zone);
+}
+document.addEventListener('pointerup',e=>endDrag(e,false));
+document.addEventListener('pointercancel',e=>endDrag(e,true));
+document.addEventListener('click',e=>{
+  if(Date.now()-lastDrag<300)return;
+  const h=e.target.closest('[data-drag-handle]');
+  if(h){
+    const card=h.closest('[data-drag-id]');if(!card||card.classList.contains('locked'))return;
+    const same=SEL.id===card.dataset.dragId&&SEL.ctx===card.dataset.dragCtx;
+    $$('.dcard.sel').forEach(c=>{c.classList.remove('sel');const hh=$('[data-drag-handle]',c);if(hh)hh.setAttribute('aria-pressed','false');});
+    if(same){SEL.id=null;SEL.ctx=null;}
+    else{SEL.id=card.dataset.dragId;SEL.ctx=card.dataset.dragCtx;card.classList.add('sel');h.setAttribute('aria-pressed','true');toast('Kartu dipilih. Sekarang pilih kotak tujuannya.','info');}
+    return;
+  }
+  const q=e.target.closest('[data-assign]');
+  if(q){const card=q.closest('[data-drag-id]');DROPS[card.dataset.dragCtx](card.dataset.dragId,q.dataset.assign);return;}
+  const z=e.target.closest('[data-drop-ctx]');
+  if(z&&SEL.id&&SEL.ctx===z.dataset.dropCtx&&!e.target.closest('[data-drag-id]')){const id=SEL.id;SEL.id=null;SEL.ctx=null;lastAssign=Date.now();DROPS[z.dataset.dropCtx](id,z.dataset.zone);}
+});
+
+/* ================= LEVEL 1: DUNIA 2D ================= */
+const OBJ={
+ fish:{name:'Ikan Air Tawar di Tepi Kolam',img:'fish',kind:'biotik',x:250,y:720,r:85,my:-34,stand:[215,700],ciri:['Berenang aktif dengan bantuan sirip dan ekor.','Bernapas dengan insang, mengambil oksigen terlarut dari air.','Tubuh bersisik dan licin, mampu merespons gangguan.','Tumbuh membesar dan berkembang biak dengan bertelur.'],fungsi:['Konsumen dalam rantai makanan.','Mangsa bagi burung dan manusia sehingga mengalirkan energi.','Indikator kesehatan air kolam.']},
+ water:{name:'Air Kolam',img:'water',kind:'abiotik',x:430,y:555,r:85,my:-30,stand:[430,535],ciri:['Berwujud cair, jernih kehijauan, beriak ditiup angin.','Tidak tumbuh, tidak bernapas, tidak berkembang biak.','Mengandung oksigen terlarut dan mineral.'],fungsi:['Habitat bagi ikan dan tumbuhan air.','Pelarut oksigen dan mineral; bahan baku fotosintesis.','Menstabilkan suhu lingkungan sekitar kolam.']},
+ tree:{name:'Pohon Besar',img:'tree',kind:'biotik',x:1050,y:320,r:105,my:-60,stand:[1050,385],ciri:['Batang kokoh, akar menancap ke tanah, tajuk rindang.','Daun hijau mengandung klorofil.','Tumbuh makin tinggi dan bercabang.'],fungsi:['Produsen: fotosintesis menghasilkan glukosa dan oksigen.','Habitat dan naungan bagi burung dan serangga.','Akarnya menahan tanah dan mencegah erosi.']},
+ stone:{name:'Batu Kali',img:'stone',kind:'abiotik',x:710,y:780,r:75,my:-26,stand:[710,826],ciri:['Keras, padat, permukaan halus terkikis arus.','Tidak tumbuh, tidak bergerak sendiri, tidak bernapas.','Bobotnya berat dan stabil.'],fungsi:['Tempat melekat alga dan berlindung hewan kecil.','Pelapukannya menyumbang mineral bagi tanah.','Mengatur aliran air dan menyaring sedimen.']},
+ sun:{name:'Area Cahaya Matahari',img:'sun',kind:'abiotik',x:1150,y:760,r:125,my:-30,stand:[1150,790],ciri:['Terang dan menghangatkan permukaan tanah.','Berupa berkas menembus sela daun.','Berupa energi radiasi, intensitasnya berubah sepanjang hari.'],fungsi:['Sumber energi fotosintesis produsen.','Mengatur suhu dan menguapkan air.','Memengaruhi ritme aktivitas hewan dan tumbuhan.']}
+};
+const OBJ_ORDER=['fish','water','tree','stone','sun'];
+const WORLD={w:1500,h:1100,pond:{cx:420,cy:700,rx:260,ry:170,drx:150,dry:95},
+ trees:[{x:150,y:230,s:1.1},{x:330,y:170,s:1.3},{x:620,y:260,s:1},{x:850,y:170,s:1.2},{x:1050,y:320,s:1.6,big:true},{x:1380,y:240,s:1.2},{x:1400,y:560,s:1.1},{x:1280,y:1000,s:1.3},{x:920,y:980,s:1},{x:640,y:1010,s:1.2},{x:180,y:1010,s:1.2},{x:90,y:640,s:1},{x:1240,y:520,s:.9},{x:470,y:430,s:1}],
+ rocks:[{x:700,y:430,r:30},{x:1260,y:660,r:26},{x:960,y:640,r:22},{x:140,y:480,r:26},{x:560,y:900,r:24}],
+ soil:[{x:320,y:420,rx:70,ry:38},{x:880,y:520,rx:85,ry:46},{x:1300,y:400,rx:60,ry:34},{x:800,y:1030,rx:80,ry:36},{x:140,y:830,rx:60,ry:32}]};
+const G1={running:false,raf:0,last:0,t:0,cv:null,c:null,vw:900,vh:520,dpr:1,sc:1,st:null,keys:{},joy:{x:0,y:0},p:{x:760,y:600,dir:'down',moving:false,anim:0},near:null,modal:false,steps:[],stepT:0,bf:[{x:860,y:540,p:0,c:'#FFD166'},{x:640,y:520,p:2.1,c:'#F4A6C0'},{x:1080,y:700,p:4.2,c:'#90E0EF'}]};
+function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function ell(c,x,y,rx,ry,fill,stroke){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.stroke();}}
+function rr(c,x,y,w,h,r,fill){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);c.fillStyle=fill;c.fill();}
+function buildStatic(){
+  const sc=G1.sc=Math.min(G1.dpr,2);const W=WORLD.w,H=WORLD.h;
+  const o=document.createElement('canvas');o.width=W*sc;o.height=H*sc;const c=o.getContext('2d');c.scale(sc,sc);const r=rng(77);
+  c.fillStyle='#63b365';c.fillRect(0,0,W,H);
+  for(let i=0;i<140;i++)ell(c,r()*W,r()*H,40+r()*90,25+r()*60,r()<.5?'rgba(40,120,60,.18)':'rgba(140,210,110,.2)');
+  WORLD.soil.forEach(s=>{ell(c,s.x,s.y,s.rx,s.ry,'#7F4F24');ell(c,s.x+4,s.y-3,s.rx*.8,s.ry*.75,'#6b4220');for(let i=0;i<40;i++){const a=r()*6.28,d=Math.sqrt(r());ell(c,s.x+Math.cos(a)*s.rx*d*.9,s.y+Math.sin(a)*s.ry*d*.9,2+r()*3,1.5+r()*2,r()<.5?'#9a6a3a':'#4d2f15');}});
+  c.lineWidth=1.5;for(let i=0;i<1400;i++){const x=r()*W,y=r()*H,h=4+r()*8;c.strokeStyle=r()<.5?'#3f9a4f':'#8fd47a';c.beginPath();c.moveTo(x,y);c.lineTo(x+(r()-.5)*4,y-h);c.stroke();}
+  const fc=['#ffffff','#FFE066','#F4A6C0','#C9B6FF'];for(let i=0;i<90;i++){const x=r()*W,y=r()*H;ell(c,x,y,3,3,fc[i%4]);ell(c,x,y,1.2,1.2,'#d9822b');}
+  G1.st=o;
+}
+function setupG1(){const cv=G1.cv=$('#cv1');G1.near=null;G1.modal=false;G1.dpr=window.devicePixelRatio||1;resizeG1();buildStatic();G1.c=cv.getContext('2d');initJoy();}
+function resizeG1(){const cv=$('#cv1');if(!cv)return;const w=Math.max(280,cv.parentNode.clientWidth||900);G1.vw=w;G1.vh=Math.round(clamp(w*.62,300,540));G1.dpr=window.devicePixelRatio||1;cv.width=Math.round(G1.vw*G1.dpr);cv.height=Math.round(G1.vh*G1.dpr);cv.style.height=G1.vh+'px';}
+window.addEventListener('resize',()=>{if(CUR==='l1'&&TAB[1]==='A'&&G1.cv)resizeG1();if(CUR==='l3')drawL3Lines();});
+function initJoy(){
+  const j=$('#joy'),k=$('#knob');if(!j)return;let id=null;
+  const setv=e=>{const r=j.getBoundingClientRect();const cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const m=r.width/2-12,d=Math.hypot(dx,dy);if(d>m){dx*=m/d;dy*=m/d;}k.style.transform=`translate(${dx}px,${dy}px)`;G1.joy.x=dx/m;G1.joy.y=dy/m;if(Math.hypot(G1.joy.x,G1.joy.y)<.22){G1.joy.x=0;G1.joy.y=0;}};
+  j.addEventListener('pointerdown',e=>{id=e.pointerId;try{j.setPointerCapture(id);}catch(er){}setv(e);e.preventDefault();});
+  j.addEventListener('pointermove',e=>{if(e.pointerId===id)setv(e);});
+  const end=e=>{if(e.pointerId!==id)return;id=null;k.style.transform='';G1.joy.x=0;G1.joy.y=0;};
+  j.addEventListener('pointerup',end);j.addEventListener('pointercancel',end);
+}
+function blocked(x,y){
+  const W=WORLD;if(x<22||x>W.w-22||y<46||y>W.h-18)return true;
+  for(const t of W.trees){const r=(t.big?24:13*t.s)+9;if(Math.hypot(x-t.x,y-t.y)<r)return true;}
+  for(const o of W.rocks)if(Math.hypot(x-o.x,y-o.y)<o.r+10)return true;
+  if(Math.hypot(x-OBJ.stone.x,y-OBJ.stone.y)<30)return true;
+  const P=W.pond,a=(x-P.cx)/(P.drx+11),b=(y-P.cy)/(P.dry+11);return a*a+b*b<1;
+}
+function startG1(){if(G1.running)return;G1.running=true;G1.last=performance.now();G1.raf=requestAnimationFrame(frameG1);}
+function stopG1(){G1.running=false;cancelAnimationFrame(G1.raf);G1.keys={};}
+function frameG1(ts){if(!G1.running)return;const dt=Math.min(.05,(ts-G1.last)/1000||0);G1.last=ts;G1.t+=dt;if(!G1.modal)updateG1(dt);renderG1();G1.raf=requestAnimationFrame(frameG1);}
+function updateG1(dt){
+  const k=G1.keys;let dx=(k.d||k.arrowright?1:0)-(k.a||k.arrowleft?1:0)+G1.joy.x,dy=(k.s||k.arrowdown?1:0)-(k.w||k.arrowup?1:0)+G1.joy.y;
+  const m=Math.hypot(dx,dy),p=G1.p;
+  if(m>.05){
+    if(m>1){dx/=m;dy/=m;}
+    const sp=175,nx=p.x+dx*sp*dt,ny=p.y+dy*sp*dt;
+    if(!blocked(nx,p.y))p.x=nx;if(!blocked(p.x,ny))p.y=ny;
+    p.moving=true;p.anim+=dt;p.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');
+    G1.stepT+=dt;if(G1.stepT>.22){G1.stepT=0;G1.steps.push({x:p.x,y:p.y+2,a:.55});if(G1.steps.length>18)G1.steps.shift();}
+  }else p.moving=false;
+  G1.steps.forEach(s=>{s.a-=dt*.32;});G1.steps=G1.steps.filter(s=>s.a>0);
+  let best=null,bd=1e9;OBJ_ORDER.forEach(id=>{const o=OBJ[id],d=Math.hypot(p.x-o.x,p.y-o.y);if(d<o.r&&d<bd){bd=d;best=id;}});
+  if(best!==G1.near){G1.near=best;const b=$('#interactBtn');if(b){if(best){b.hidden=false;b.innerHTML=icon('eye')+' Tekan [E] atau Ketuk Amati: '+esc(OBJ[best].name);}else b.hidden=true;}if(best)announce('Dekat '+OBJ[best].name+'. Tekan E untuk mengamati.');}
+}
+document.addEventListener('keydown',e=>{
+  if(CUR!=='l1'||TAB[1]!=='A'||Modal.el||!G1.running)return;
+  const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  const k=e.key.toLowerCase();
+  if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){G1.keys[k]=true;e.preventDefault();}
+  else if(k==='e'&&G1.near)openJournal(G1.near);
+});
+document.addEventListener('keyup',e=>{G1.keys[e.key.toLowerCase()]=false;});
+function drawFish(c,x,y,ang,t){c.save();c.translate(x,y);c.rotate(ang);const w=Math.sin(t*8)*.35;c.fillStyle='#e8731c';c.beginPath();c.moveTo(-16,0);c.lineTo(-30,-9+w*10);c.lineTo(-30,9+w*10);c.closePath();c.fill();ell(c,0,0,18,9,'#F28C28');ell(c,3,-2,10,4,'rgba(255,255,255,.35)');ell(c,11,-2,2.6,2.6,'#fff');ell(c,11.6,-2,1.3,1.3,'#111');c.restore();}
+function drawTree(c,tr,t){const s=tr.s,sw=settings.motion?0:Math.sin(t*.9+tr.x)*1.5;ell(c,tr.x+12*s,tr.y+3,36*s,12*s,'rgba(0,0,0,.22)');c.fillStyle='#6b4423';c.beginPath();c.moveTo(tr.x-10*s,tr.y);c.lineTo(tr.x-7*s,tr.y-62*s);c.lineTo(tr.x+7*s,tr.y-62*s);c.lineTo(tr.x+10*s,tr.y);c.closePath();c.fill();const cx=tr.x+sw,cy=tr.y-88*s;[[0,0,52,'#2D6A4F'],[-34,14,38,'#2a6149'],[34,14,40,'#2f7050'],[0,-30,38,'#35794f'],[-22,-14,30,'#3b8456'],[24,-12,32,'#3b8456']].forEach(a=>ell(c,cx+a[0]*s,cy+a[1]*s,a[2]*s,a[2]*s*.92,a[3]));}
+function drawRock(c,o,river){
+  ell(c,o.x+6,o.y+o.r*.5,o.r*1.1,o.r*.45,'rgba(0,0,0,.25)');
+  if(river){ell(c,o.x,o.y,o.r,o.r*.78,'#6f7c85');ell(c,o.x-5,o.y-6,o.r*.7,o.r*.45,'#8d9aa3');ell(c,o.x+30,o.y+16,10,7,'#7c8a93');ell(c,o.x-28,o.y+14,8,6,'#74828b');return;}
+  const r=rng(Math.round(o.x*7+o.y));c.beginPath();for(let i=0;i<9;i++){const a=i/9*6.283,d=o.r*(.85+r()*.3);const px=o.x+Math.cos(a)*d,py=o.y+Math.sin(a)*d*.8;i?c.lineTo(px,py):c.moveTo(px,py);}
+  c.closePath();c.fillStyle='#8a8d91';c.fill();c.strokeStyle='#5f6266';c.lineWidth=2;c.stroke();ell(c,o.x-o.r*.25,o.y-o.r*.25,o.r*.45,o.r*.3,'#b4b7bb');
+}
+function drawPlayer(c,p){
+  const sw=p.moving?Math.sin(p.anim*10):0,bob=p.moving?-Math.abs(Math.sin(p.anim*10))*1.8:0,d=p.dir,side=d==='left'||d==='right',fx=d==='left'?-1:1;
+  c.save();c.translate(p.x,p.y);ell(c,0,1,13,5,'rgba(0,0,0,.28)');
+  c.fillStyle='#7F4F24';if(side){c.fillRect(-4+sw*5,-13,5,13);c.fillRect(-1-sw*5,-13,5,13);}else{c.fillRect(-7,-13+sw*2,6,13-sw*2);c.fillRect(1,-13-sw*2,6,13+sw*2);}
+  c.translate(0,bob);
+  const shirt=selectedChar==='peneliti'?'#f8fafc':selectedChar==='penjaga'?'#52B788':'#2D6A4F';
+  rr(c,-8,-35,16,24,5,shirt);
+  ell(c,0,-42,9,9,selectedChar==='penjaga'?'#c68b59':'#f2c9a0');
+  if(d==='down'){ell(c,-3.2,-41,1.5,1.8,'#222');ell(c,3.2,-41,1.5,1.8,'#222');}
+  else if(side)ell(c,fx*4,-41,1.5,1.8,'#222');
+  if(selectedChar==='penjelajah'){ell(c,0,-47,13,4,'#D9B26F');c.fillStyle='#D9B26F';c.beginPath();c.ellipse(0,-48,8,6,0,Math.PI,0);c.fill();}
+  else if(selectedChar==='penjaga'){c.fillStyle='#1f1b18';c.beginPath();c.ellipse(0,-48,11,6,0,Math.PI,0);c.fill();}
+  else{c.strokeStyle='#1e293b';c.lineWidth=1.5;c.beginPath();c.arc(-3,-41,3,0,6.28);c.arc(3,-41,3,0,6.28);c.stroke();}
+  c.restore();
+}
+function renderG1(){
+  const c=G1.c;if(!c)return;const W=WORLD,p=G1.p,t=settings.motion?0:G1.t,dpr=G1.dpr;c.setTransform(dpr,0,0,dpr,0,0);
+  const camX=clamp(p.x-G1.vw/2,0,Math.max(0,W.w-G1.vw)),camY=clamp(p.y-G1.vh/2,0,Math.max(0,W.h-G1.vh)),sc=G1.sc;
+  c.drawImage(G1.st,camX*sc,camY*sc,G1.vw*sc,G1.vh*sc,0,0,G1.vw,G1.vh);c.save();c.translate(-camX,-camY);
+  const L=OBJ.sun;let g=c.createRadialGradient(L.x,L.y,10,L.x,L.y,135);g.addColorStop(0,'rgba(255,240,150,.75)');g.addColorStop(.6,'rgba(255,230,120,.35)');g.addColorStop(1,'rgba(255,230,120,0)');c.fillStyle=g;c.beginPath();c.arc(L.x,L.y,135,0,6.283);c.fill();
+  const P=W.pond;ell(c,P.cx,P.cy+8,P.rx+24,P.ry+24,'#8e7048');ell(c,P.cx,P.cy,P.rx+10,P.ry+10,'#b69a68');
+  c.save();c.translate(P.cx,P.cy);c.scale(1,P.ry/P.rx);g=c.createRadialGradient(0,0,30,0,0,P.rx);g.addColorStop(0,'#1f78a8');g.addColorStop(.55,'#3b9ccc');g.addColorStop(1,'#86d0ea');c.fillStyle=g;c.beginPath();c.arc(0,0,P.rx,0,6.283);c.fill();c.restore();
+  ell(c,P.cx,P.cy,P.drx,P.dry,'rgba(8,60,110,.55)');
+  c.lineWidth=2;for(let i=0;i<4;i++){const ph=((t*.22)+i/4)%1,r=40+ph*(P.rx-50);ell(c,P.cx,P.cy,r,r*P.ry/P.rx,null,'rgba(255,255,255,'+(1-ph)*.55+')');}
+  const F=OBJ.fish,fa=t*.8;drawFish(c,F.x+Math.cos(fa)*24,F.y+Math.sin(fa)*14,fa+Math.PI/2,t);
+  const ents=[];W.trees.forEach(tr=>ents.push({y:tr.y,f:()=>drawTree(c,tr,t)}));W.rocks.forEach(o=>ents.push({y:o.y,f:()=>drawRock(c,o,false)}));ents.push({y:OBJ.stone.y,f:()=>drawRock(c,{x:OBJ.stone.x,y:OBJ.stone.y,r:24},true)});ents.push({y:p.y,f:()=>drawPlayer(c,p)});ents.sort((a,b)=>a.y-b.y).forEach(e=>e.f());
+  const found=ST?ST.levels[1].found:{};
+  OBJ_ORDER.forEach((id,i)=>{
+    const o=OBJ[id],by=o.y+o.my+(settings.motion?0:Math.sin(t*3+i)*4);
+    if(id===G1.near){c.setLineDash([8,6]);c.lineWidth=3;c.strokeStyle='rgba(255,255,255,.9)';ell(c,o.x,o.y,Math.min(o.r*.7,70),Math.min(o.r*.45,45),null,'rgba(255,255,255,.9)');c.setLineDash([]);}
+    ell(c,o.x,by,13,13,found[id]?'#12703F':'#FFB703','#fff');c.lineWidth=2.5;ell(c,o.x,by,13,13,null,'#fff');
+    if(found[id]){c.strokeStyle='#fff';c.lineWidth=3;c.beginPath();c.moveTo(o.x-6,by);c.lineTo(o.x-1.5,by+5);c.lineTo(o.x+7,by-5);c.stroke();}else{c.fillStyle='#1B1B1B';c.font='bold 16px Arial';c.textAlign='center';c.fillText('?',o.x,by+5.5);}
+  });
+  G1.steps.forEach(s=>{ell(c,s.x,s.y,4,2.2,'rgba(80,55,30,'+s.a.toFixed(2)+')');});
+  if(!settings.motion)G1.bf.forEach((b,i)=>{const bx=b.x+Math.cos(t*.55+b.p)*42,by=b.y+Math.sin(t*.85+b.p)*24,fl=Math.abs(Math.sin(t*11+i))*6+2;ell(c,bx-fl*.6,by,fl,4,b.c);ell(c,bx+fl*.6,by,fl,4,b.c);});
+  const rem=OBJ_ORDER.filter(id=>!found[id]);
+  if(rem.length){let tgt=OBJ[rem[0]],td=1e9;rem.forEach(id=>{const o=OBJ[id],d=Math.hypot(o.x-p.x,o.y-p.y);if(d<td){td=d;tgt=o;}});if(td>90){const ang=Math.atan2(tgt.y-p.y,tgt.x-p.x);c.save();c.translate(p.x+Math.cos(ang)*38,p.y-22+Math.sin(ang)*38);c.rotate(ang);c.fillStyle='#FFB703';c.strokeStyle='#1B1B1B';c.lineWidth=1.5;c.beginPath();c.moveTo(9,0);c.lineTo(-5,-5.5);c.lineTo(-2,0);c.lineTo(-5,5.5);c.closePath();c.fill();c.stroke();c.restore();}}
+  c.restore();
+  const mw=118,mh=86,mx=G1.vw-mw-10,my=10,sx=mw/W.w,sy=mh/W.h;c.save();rr(c,mx,my,mw,mh,8,'rgba(20,40,30,.72)');c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=1.5;c.strokeRect(mx,my,mw,mh);ell(c,mx+P.cx*sx,my+P.cy*sy,P.rx*sx,P.ry*sy,'#3b9ccc');OBJ_ORDER.forEach(id=>{const o=OBJ[id];ell(c,mx+o.x*sx,my+o.y*sy,3.2,3.2,found[id]?'#52B788':'#FFB703','#fff');});ell(c,mx+p.x*sx,my+p.y*sy,3.6,3.6,'#ffffff','#1B1B1B');c.restore();
+}
+function chipsHTML(){const f=ST.levels[1].found;return OBJ_ORDER.map(id=>`<li class="chip ${f[id]?'on':''}" id="chip-${id}">${icon(f[id]?'check':'eye')} ${esc(OBJ[id].name)} - ${f[id]?'Discovered':'Belum'}</li>`).join('');}
+function updateChips(){const ch=$('#chips');if(ch)ch.innerHTML=chipsHTML();const fc=$('#foundCount');if(fc)fc.textContent='Ditemukan: '+Object.keys(ST.levels[1].found).length+'/5 objek';}
+function updateNext1(){const h=$('#l1a-next');if(!h)return;h.innerHTML=ST.levels[1].partA?`<div class="card" style="margin-top:1rem"><p><strong>Semua objek berhasil ditemukan.</strong> Tabel Pengamatan Lapangan sudah terbuka.</p><button class="btn btn-primary" data-tab-go="B">Lanjut ke Tabel Pengamatan ${icon('right')}</button></div>`:'';}
+function openJournal(id){
+  const d=OBJ[id],l=ST.levels[1],first=!l.found[id];
+  Modal.open(`<h2 id="mTitle">Field Journal: ${esc(d.name)}</h2>${photo(d.img,'md')}
+   <p style="margin-top:.6rem"><span class="badge ${d.kind}">${icon(d.kind==='biotik'?'leaf':'layers')} ${d.kind==='biotik'?'BIOTIK':'ABIOTIK'}</span> ${first?'<strong>Discovered! +20 XP</strong>':'<em>Sudah tercatat</em>'}</p>
+   <h3>Ciri-ciri teramati</h3><ul>${d.ciri.map(x=>'<li>'+x+'</li>').join('')}</ul><h3>Fungsi ekologis</h3><ul>${d.fungsi.map(x=>'<li>'+x+'</li>').join('')}</ul>
+   <div class="actions"><button class="btn btn-primary" data-close>Tutup Jurnal</button></div>`,{onClose(){G1.modal=false;const cv=$('#cv1');if(cv)cv.focus({preventScroll:true});}});
+  G1.modal=true;
+  if(first){l.found[id]=true;save();updateChips();updateHud();playSfx('xp');toast('+20 XP. '+d.name+' tercatat di Field Journal.','success');if(Object.keys(l.found).length===5&&!l.partA){l.partA={done:true,score:5,max:5,xp:100};save();refreshTabs(1);updateNext1();toast('Kelima objek ditemukan. Tabel Pengamatan Lapangan terbuka.','success');}}
+}
+RENDER['1A']=function(){
+  const n=Object.keys(ST.levels[1].found).length;
+  setHTML($('#panel-1A'),`<p class="lead">Jelajahi tepi kolam. Temukan kelima objek bertanda "?" dan amati satu per satu. Karakter tidak dapat menembus batang pohon, batu besar, atau bagian dalam kolam.</p>
+   <div class="card"><strong id="foundCount">Ditemukan: ${n}/5 objek</strong><ul class="chips" id="chips">${chipsHTML()}</ul></div>
+   <div class="stage" id="stage" style="margin-top:.8rem"><canvas id="cv1" tabindex="0" role="img" aria-label="Dunia eksplorasi 2D tampak dari atas">Dunia eksplorasi 2D.</canvas><div class="joy" id="joy" aria-hidden="true"><div class="knob" id="knob"></div></div><button type="button" class="btn btn-primary interact" id="interactBtn" hidden></button><div class="stage-help" aria-hidden="true">WASD / Panah: gerak. E: amati. Joystick layar sentuh.</div></div>
+   <details class="card" style="margin-top:.8rem"><summary>Navigasi alternatif tanpa menggerakkan karakter (keyboard, pembaca layar, hambatan motorik)</summary><div class="altbtns">${OBJ_ORDER.map(id=>`<button type="button" class="btn" data-goto="${id}">${icon('pin')} ${esc(OBJ[id].name)}</button>`).join('')}</div></details>
+   <div id="l1a-next"></div>`);
+  $('#interactBtn').addEventListener('click',()=>{if(G1.near)openJournal(G1.near);});
+  $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>{const o=OBJ[b.dataset.goto];G1.p.x=o.stand[0];G1.p.y=o.stand[1];openJournal(b.dataset.goto);}));
+  setupG1();startG1();updateNext1();
+};
+const L1KEY={
+ fish:{k:'biotik',kw:['bergerak','berenang','insang','sirip','bernapas','sisik','makan','tumbuh','bertelur','berkembang'],ex:'Berenang dengan sirip, bernapas dengan insang, bersisik, tumbuh dan bertelur.',why:'Ikan menunjukkan ciri hidup: bergerak, bernapas, makan, tumbuh, dan berkembang biak.'},
+ water:{k:'abiotik',kw:['cair','bening','jernih','mengalir','riak','beriak','tidak hidup','tidak bernapas','pelarut','tidak tumbuh','oksigen','transparan'],ex:'Cair, jernih, beriak, tidak tumbuh dan tidak bernapas.',why:'Air tidak memiliki metabolisme maupun reproduksi sehingga abiotik, tetapi menopang kehidupan biotik.'},
+ tree:{k:'biotik',kw:['batang','daun','hijau','akar','tumbuh','klorofil','fotosintesis','tinggi','rindang','cabang','bercabang'],ex:'Berbatang kokoh, berdaun hijau berklorofil, berakar, dan tumbuh.',why:'Pohon tumbuh, berfotosintesis, bernapas, dan berkembang biak sebagai produsen.'},
+ stone:{k:'abiotik',kw:['keras','padat','tidak tumbuh','tidak bergerak','kasar','halus','mati','tidak hidup','berat','licin'],ex:'Keras, padat, halus, tidak tumbuh dan tidak bergerak sendiri.',why:'Batu tidak punya metabolisme, tidak tumbuh, dan tidak bereproduksi.'},
+ sun:{k:'abiotik',kw:['terang','panas','hangat','energi','menyinari','cahaya','sinar','kuning','berkas','radiasi'],ex:'Terang, hangat, berupa energi cahaya yang menyinari.',why:'Cahaya matahari adalah energi radiasi yang menjadi sumber fotosintesis.'}
+};
+RENDER['1B']=function(){
+  const l=ST.levels[1],part=l.partB,dr=l.draft.B||(l.draft.B={});
+  const row=id=>{const a=part?part.answers[id]:(dr[id]||{k:'',c:''});return `<tr><th scope="row">${esc(OBJ[id].name)}<br><button type="button" class="btn btn-ghost" style="min-height:34px;padding:.1rem .6rem" data-jr="${id}">${icon('book')} Buka Jurnal</button></th><td><label class="sr-only" for="k-${id}">Klasifikasi ${esc(OBJ[id].name)}</label><select id="k-${id}" data-l1="${id}" data-f="k" ${part?'disabled':''}><option value="">Pilih...</option><option value="biotik" ${a.k==='biotik'?'selected':''}>Biotik</option><option value="abiotik" ${a.k==='abiotik'?'selected':''}>Abiotik</option></select></td><td><label class="sr-only" for="c-${id}">Ciri ${esc(OBJ[id].name)}</label><div class="rowflex"><textarea id="c-${id}" data-l1="${id}" data-f="c" rows="3" placeholder="Tulis ciri yang kamu amati" ${part?'disabled':''}>${esc(a.c)}</textarea>${part?'':micBtn('c-'+id)}</div></td></tr>`;};
+  let res='';
+  if(part)res=`<h3>Kunci Jawaban dan Pembahasan Ilmiah</h3><p>Skor: <strong>${part.score}/${part.max}</strong> (+${part.xp} XP)</p><ul class="res">`+OBJ_ORDER.map(id=>{const r=part.detail[id];return `<li class="res-item ${r.kOk&&r.cOk?'ok':'bad'}"><strong>${esc(OBJ[id].name)}</strong><br>${icon(r.kOk?'check':'x')} <strong class="${r.kOk?'o':'b'}">${r.kOk?'Benar':'Salah'}</strong> klasifikasi (kunci: ${L1KEY[id].k}).<br>${icon(r.cOk?'check':'x')} <strong class="${r.cOk?'o':'b'}">${r.cOk?'Benar':'Salah'}</strong> ciri teramati. Contoh: ${esc(L1KEY[id].ex)}<br><span>${esc(L1KEY[id].why)}</span>${(!r.cOk||((part.answers[id].c||'').trim().split(/\s+/).length<4))?'<div class="fb-tip">Saran: Coba lengkapi ciri teramati (misalnya bentuk, warna, atau cara bernapas/bergeraknya).</div>':''}</li>`;}).join('')+'</ul>';
+  setHTML($('#panel-1B'),`<p class="lead">Lengkapi tabel berdasarkan hasil pengamatanmu di Field Journal. Setiap baris bernilai 2 poin.</p><div class="tw"><table><thead><tr><th>Komponen</th><th>Klasifikasi</th><th>Ciri yang diamati</th></tr></thead><tbody>${OBJ_ORDER.map(row).join('')}</tbody></table></div>${part?res+'<p><button class="btn btn-primary" data-nav="map">Kembali ke Peta</button></p>':'<p style="margin-top:1rem">'+confirmBtn('l1b')+'</p>'}`);
+};
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.l1&&ST){const d=ST.levels[1].draft.B||(ST.levels[1].draft.B={});(d[t.dataset.l1]||(d[t.dataset.l1]={k:'',c:''}))[t.dataset.f]=t.value;save();}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.l1&&ST){const d=ST.levels[1].draft.B||(ST.levels[1].draft.B={});(d[t.dataset.l1]||(d[t.dataset.l1]={k:'',c:''}))[t.dataset.f]=t.value;save();}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jr]');if(b){G1.modal=false;openJournal(b.dataset.jr);}});
+PRECHECK.l1b=()=>{const dr=ST.levels[1].draft.B||{};if(OBJ_ORDER.find(id=>!dr[id]||!dr[id].k||(dr[id].c||'').trim().length<4)){toast('Lengkapi klasifikasi dan ciri pengamatan untuk semua komponen.','error');return false;}return true;};
+CONFIRM.l1b=()=>{if(!PRECHECK.l1b())return;const dr=ST.levels[1].draft.B;let score=0;const detail={},answers={},rows=[];OBJ_ORDER.forEach(id=>{const a=dr[id],K=L1KEY[id],kOk=a.k===K.k,cOk=hasAny(a.c,K.kw);score+=(kOk?1:0)+(cOk?1:0);detail[id]={kOk,cOk};answers[id]={k:a.k,c:a.c};rows.push({item:OBJ[id].name,ans:cap(a.k)+'; '+a.c,key:cap(K.k)+'; '+K.ex,ok:kOk&&cOk});});completePart(1,'B',{answers,detail,score,max:10,xp:score*5,rows,locked:true},'Jawaban terkunci. Skor '+score+'/10.');RENDER['1B']();checkLevelDone(1);};
+
+/* ================= LEVEL 2 ================= */
+const L2CARDS=[
+ {id:'tree',n:'Pohon',img:'tree2',cls:'biotik',why:'Pohon tumbuh, berfotosintesis, bernapas, dan berkembang biak: produsen.'},
+ {id:'bird',n:'Burung',img:'bird',cls:'biotik',why:'Burung bergerak, makan, bernapas, dan bertelur: konsumen.'},
+ {id:'fungus',n:'Jamur',img:'fungus',cls:'biotik',why:'Jamur tumbuh, bereproduksi dengan spora, dan menyerap nutrisi organik: dekomposer.'},
+ {id:'grass',n:'Rumput',img:'grass',cls:'biotik',why:'Rumput berklorofil dan berfotosintesis: produsen.'},
+ {id:'fish',n:'Ikan',img:'fish',cls:'biotik',why:'Ikan bernapas dengan insang, bergerak, makan, dan bereproduksi: konsumen.'},
+ {id:'water',n:'Air',img:'water2',cls:'abiotik',why:'Air tidak tumbuh, bernapas, atau berkembang biak.'},
+ {id:'stone',n:'Batu',img:'stone2',cls:'abiotik',why:'Batu benda mati tanpa metabolisme.'},
+ {id:'soil',n:'Tanah',img:'soil',cls:'abiotik',why:'Tanah adalah medium mineral, air, dan udara (abiotik).'},
+ {id:'air',n:'Udara',img:'air',cls:'abiotik',why:'Udara adalah campuran gas tanpa sel hidup.'},
+ {id:'sun',n:'Cahaya Matahari',img:'sun2',cls:'abiotik',why:'Cahaya matahari adalah energi radiasi, bukan organisme.'}];
+DROPS.l2a=(id,zone)=>{const l=ST.levels[2];if(l.partA)return;const dr=l.draft.A||(l.draft.A={});if(!zone)delete dr[id];else dr[id]=zone;SEL.id=null;SEL.ctx=null;save();RENDER['2A']();};
+RENDER['2A']=function(){
+  const l=ST.levels[2],part=l.partA,asg=part?part.assign:(l.draft.A||(l.draft.A={}));
+  const card=c=>{const a=asg[c.id],res=part?part.rows.find(r=>r.id===c.id):null;return `<div class="dcard pop ${part?'locked':''} ${res?(res.ok?'ok':'bad'):''} ${SEL.id===c.id?'sel':''}" data-drag-id="${c.id}" data-drag-ctx="l2a"><button type="button" class="dhandle" data-drag-handle ${part?'disabled':''} aria-pressed="${SEL.id===c.id}">${photo(c.img,'sm')}<span class="cname">${c.n}</span></button>${part?`<div class="res">${icon(res.ok?'check':'x')} ${res.ok?'Benar':'Salah'}</div>`:`<div class="quick"><button type="button" class="qb ${a==='biotik'?'on':''}" data-assign="biotik">Biotik</button><button type="button" class="qb ${a==='abiotik'?'on':''}" data-assign="abiotik">Abiotik</button>${a?`<button type="button" class="qb" data-assign="">Lepas</button>`:''}</div>`}</div>`;};
+  const inz=z=>L2CARDS.filter(c=>(asg[c.id]||'')===z).map(card).join('');
+  let res=part?`<h3>Hasil dan Alasan Ilmiah</h3><p>Skor <strong>${part.score}/${part.max}</strong> (+${part.xp} XP)</p>${resultList(part.rows)}<button class="btn btn-primary" data-tab-go="B">Lanjut ke Kuis HOTS ${icon('right')}</button>`:'';
+  setHTML($('#panel-2A'),`<p class="lead">Seret kartu foto ke kotak <strong>BIOTIK</strong> atau <strong>ABIOTIK</strong>, atau gunakan tombol cepat Biotik / Abiotik.</p>
+   <div class="grid g2"><div class="zone biotik" data-drop-ctx="l2a" data-zone="biotik"><h3>${icon('leaf')} BIOTIK</h3><div class="dgrid">${inz('biotik')}</div></div><div class="zone abiotik" data-drop-ctx="l2a" data-zone="abiotik"><h3>${icon('drop')} ABIOTIK</h3><div class="dgrid">${inz('abiotik')}</div></div></div>
+   <div class="reload-row"><button type="button" class="btn btn-sm" data-reload-img>Muat Ulang Foto</button></div><div class="pool" data-drop-ctx="l2a" data-zone="" style="margin-top:.8rem"><h3>Kartu belum dikelompokkan</h3><div class="dgrid">${inz('')||'<em>Semua kartu sudah dikelompokkan.</em>'}</div></div><div style="margin-top:1rem">${part?'':confirmBtn('l2a')}</div>${res}`);
+};
+PRECHECK.l2a=()=>{const dr=ST.levels[2].draft.A||{};if(L2CARDS.some(c=>!dr[c.id])){toast('Kelompokkan semua 10 kartu terlebih dahulu.','error');return false;}return true;};
+CONFIRM.l2a=()=>{if(!PRECHECK.l2a())return;const dr=ST.levels[2].draft.A,rows=L2CARDS.map(c=>({id:c.id,item:c.n,ans:cap(dr[c.id]),key:cap(c.cls),ok:dr[c.id]===c.cls,why:c.why})),score=rows.filter(r=>r.ok).length;completePart(2,'A',{assign:{...dr},rows,score,max:10,xp:score*5,locked:true},'Jawaban terkunci. Skor '+score+'/10.');RENDER['2A']();checkLevelDone(2);};
+
+const Q2=[
+ {q:'Jamur tumbuh di batang kayu lapuk, tidak berklorofil dan tidak berpindah tempat. Analisis manakah yang paling tepat?',o:['Benar abiotik karena hanya organisme yang berpindah tempat yang biotik.','Benar abiotik karena tumbuh di benda mati.','Salah: jamur menunjukkan ciri hidup (tumbuh, bereproduksi dengan spora, bernapas) dan berperan sebagai dekomposer.','Salah karena jamur sebenarnya tumbuhan hijau.'],c:2,e:'Penentu biotik adalah ciri hidup, bukan kemampuan bergerak atau berfotosintesis.'},
+ {q:'Air sungai mengalir membawa oksigen terlarut. Evaluasilah pendapat bahwa air sungai biotik karena "bergerak" dan "memberi kehidupan".',stim:'<strong>Data Kolam A vs Kolam B:</strong><table><thead><tr><th>Kolam</th><th>Suhu Air</th><th>Oksigen Terlarut</th><th>Kondisi Ikan</th></tr></thead><tbody><tr><td>Kolam A</td><td>25 C</td><td>7,5 mg/L</td><td>Sehat &amp; aktif</td></tr><tr><td>Kolam B</td><td>32 C</td><td>2,1 mg/L</td><td>Lemas &amp; mati</td></tr></tbody></table>',o:['Salah: aliran air akibat gravitasi, bukan metabolisme; air tidak tumbuh/bereproduksi sehingga tetap abiotik.','Benar karena bergerak dan menopang kehidupan adalah ciri makhluk hidup.','Salah karena oksigen terlarut adalah mikroorganisme.','Benar sebagian: biotik saat ada ikan.'],c:0,e:'Gerak akibat gaya eksternal berbeda dengan gerak aktif makhluk hidup.'},
+ {q:'Putri malu menutup saat disentuh, kecambah membengkok ke cahaya, dan selnya melakukan respirasi serta fotosintesis. Analisis yang tepat adalah?',o:['Gerak daun hanya reaksi mekanis seperti pintu.','Hanya fotosintesis yang membuktikan biotik.','Biotik karena menghasilkan oksigen.','Gerak nasti/tropisme (peka rangsang) dan respirasi/fotosintesis (metabolisme) merupakan ciri khas makhluk hidup.'],c:3,e:'Ciri hidup meliputi metabolisme, tumbuh, berkembang biak, dan peka rangsang.'}];
+const Q4=[
+ {q:'Kemarau panjang mengeringkan kolam. Rangkaian dampak paling logis terhadap rantai makanan adalah?',o:['Hanya ikan terdampak.','Hilangnya air memusnahkan produsen; konsumen kehilangan pakan & habitat sehingga rantai makanan runtuh dari bawah ke atas.','Rantai makanan tidak terpengaruh.','Populasi ikan meningkat.'],c:1,e:'Produsen adalah dasar aliran energi.'},
+ {q:'Petak P disiram teratur, petak Q tidak disiram 2 minggu sehingga kerdil & layu. Evaluasilah saran menambah pupuk & cahaya.',stim:'<strong>Data Percobaan 14 Hari:</strong><table><thead><tr><th>Petak</th><th>Penyiraman</th><th>Kelembapan</th><th>Tinggi</th></tr></thead><tbody><tr><td>Petak P</td><td>200 mL/hari</td><td>72%</td><td>28 cm (segar)</td></tr><tr><td>Petak Q</td><td>0 mL/hari</td><td>12%</td><td>11 cm (layu)</td></tr></tbody></table>',o:['Tepat: cahaya lebih banyak mempercepat fotosintesis.','Tepat: pupuk menggantikan fungsi air.','Kurang tepat: pindah ke tempat gelap.','Kurang tepat: air adalah faktor pembatas; stomata menutup dan turgor sel turun sehingga cahaya/pupuk tidak menggantikan air.'],c:3,e:'Pertumbuhan dibatasi faktor yang paling kurang.'},
+ {q:'Hutan di hulu ditebang, suhu tanah naik, kelembapan turun, sungai keruh. Prediksi hubungan biotik-abiotik di hilir?',o:['Hilangnya pohon mengubah faktor abiotik; fotosintesis plankton turun karena kekeruhan, produsen & konsumen menurun berantai.','Hanya pohon terdampak.','Kekeruhan meningkatkan fotosintesis.','Suhu naik menyuburkan tanah permanen.'],c:0,e:'Perubahan biotik mengubah abiotik lalu menjalar ke seluruh jejaring makanan.'}];
+function mcqHTML(n,key,qs,part){
+  const dr=ST.levels[n].draft[key]||(ST.levels[n].draft[key]=[]);
+  return qs.map((q,i)=>{
+    const sel=part?part.answers[i]:dr[i];
+    const opts=q.o.map((o,j)=>`<label class="opt ${part?(j===q.c?'right':(j===sel?'wrong':'')):''}"><input type="radio" name="m${n}${key}${i}" value="${j}" data-mcq="${n}|${key}|${i}" ${sel===j?'checked':''} ${part?'disabled':''}><span class="ol">${'ABCD'[j]}.</span><span>${esc(o)}</span></label>`).join('');
+    const fb=part?`<div class="fb ${sel===q.c?'ok':'bad'}" role="status">${icon(sel===q.c?'check':'x')} <strong class="${sel===q.c?'o':'b'}">${sel===q.c?'Benar':'Salah'}</strong>. Jawaban tepat: ${'ABCD'[q.c]}. ${esc(q.e)}</div>`:'';
+    return `<fieldset class="q"><legend><strong>Soal ${i+1}.</strong> ${esc(q.q)}</legend>${q.stim?`<div class="stim-box">${q.stim}</div>`:''}${opts}${fb}</fieldset>`;
+  }).join('');
+}
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.mcq||!ST)return;const [n,key,i]=t.dataset.mcq.split('|');(ST.levels[+n].draft[key]||(ST.levels[+n].draft[key]=[]))[+i]=+t.value;save();});
+function mcqScore(n,key,qs){const dr=ST.levels[n].draft[key]||[];const rows=qs.map((q,i)=>({item:'Soal '+(i+1),ans:dr[i]!==undefined?'Opsi '+'ABCD'[dr[i]]:'',key:'Opsi '+'ABCD'[q.c],ok:dr[i]===q.c,why:q.e}));return{rows,score:rows.filter(r=>r.ok).length,answers:qs.map((q,i)=>dr[i])};}
+const mcqComplete=(n,key,qs)=>{const dr=ST.levels[n].draft[key]||[];if(qs.some((q,i)=>dr[i]===undefined)){toast('Jawab semua soal terlebih dahulu.','error');return false;}return true;};
+RENDER['2B']=function(){const part=ST.levels[2].partB;setHTML($('#panel-2B'),`<p class="lead">Kuis penalaran HOTS. Pilih satu jawaban paling tepat.</p>${mcqHTML(2,'B',Q2,part)}${part?`<p>Skor <strong>${part.score}/${part.max}</strong> (+${part.xp} XP)</p><button class="btn btn-primary" data-nav="map">Kembali ke Peta</button>`:confirmBtn('l2b')}`);};
+PRECHECK.l2b=()=>mcqComplete(2,'B',Q2);
+CONFIRM.l2b=()=>{if(!mcqComplete(2,'B',Q2))return;const r=mcqScore(2,'B',Q2);completePart(2,'B',{answers:r.answers,rows:r.rows,score:r.score,max:3,xp:r.score*20,locked:true},'Jawaban terkunci. Skor '+r.score+'/3.');RENDER['2B']();checkLevelDone(2);};
+
+/* ================= LEVEL 3: MATCHING & TANAMAN 2.5D ================= */
+const L3L=[{id:'plant',n:'Tumbuhan Hijau',img:'tree2'},{id:'fish',n:'Ikan Air Tawar',img:'fish'},{id:'worm',n:'Cacing Tanah',img:'worm'},{id:'human',n:'Manusia dan Hewan Darat',img:'human'},{id:'bact',n:'Mikroorganisme Bakteri Pengurai',img:'bacteria'}];
+const L3R=[{id:'airwater',n:'Udara (O2) dan Air Bersih',img:'air'},{id:'tempmoist',n:'Suhu dan Kelembapan Tanah',img:'temp'},{id:'sunco2',n:'Cahaya Matahari dan CO2',img:'sun2'},{id:'soilmoist',n:'Tanah Gembur dan Kelembapan',img:'soil'},{id:'waterO2',n:'Air dan Oksigen Terlarut',img:'water2'}];
+const L3K={plant:{r:'sunco2',why:'Tumbuhan hijau memakai cahaya matahari dan CO2 untuk fotosintesis.'},fish:{r:'waterO2',why:'Ikan mengambil oksigen terlarut dan hidup di air.'},worm:{r:'soilmoist',why:'Cacing tanah bertukar gas melalui kulit lembap di tanah gembur.'},human:{r:'airwater',why:'Manusia dan hewan darat memerlukan O2 untuk respirasi dan air bersih.'},bact:{r:'tempmoist',why:'Aktivitas enzim pengurai bergantung pada suhu dan kelembapan tanah.'}};
+const name3=(arr,id)=>(arr.find(x=>x.id===id)||{}).n||'';
+let L3SEL=null;
+RENDER['3A']=function(){
+  const l=ST.levels[3],part=l.partA,pairs=part?part.pairs:(l.draft.A||(l.draft.A={})),rightUsed=Object.values(pairs);
+  const left=L3L.map(x=>{const ok=part&&part.rows.find(r=>r.id===x.id).ok;return `<button type="button" class="mi ${pairs[x.id]?'linked':''} ${part?(ok?'right':'wrong'):''}" id="L3-${x.id}" data-l3l="${x.id}" aria-pressed="${L3SEL===x.id}" ${part?'disabled':''}>${miniThumb(x.img)}<span class="mtxt">${esc(x.n)}${pairs[x.id]?'<br><small>terhubung ke: '+esc(name3(L3R,pairs[x.id]))+'</small>':''}</span></button>`;}).join('');
+  const right=L3R.map(x=>`<button type="button" class="mi ${rightUsed.includes(x.id)?'linked':''}" id="R3-${x.id}" data-l3r="${x.id}" ${part?'disabled':''}>${miniThumb(x.img)}<span class="mtxt">${esc(x.n)}</span></button>`).join('');
+  setHTML($('#panel-3A'),`<p class="lead">Hubungkan komponen biotik (kiri) dengan faktor abiotik penopangnya (kanan).</p><p id="l3hint" aria-live="polite"><strong>${L3SEL?'Terpilih: '+esc(name3(L3L,L3SEL))+'. Pilih pasangan di kanan.':'Pilih komponen biotik di kolom kiri.'}</strong></p><div class="match" id="l3a-host"><svg id="l3svg" aria-hidden="true"></svg><div><h3>Komponen Biotik</h3>${left}</div><div><h3>Faktor Abiotik Penopang</h3>${right}</div></div>${part?`<h3>Pembahasan</h3><p>Skor <strong>${part.score}/${part.max}</strong> (+${part.xp} XP)</p>${resultList(part.rows)}<button class="btn btn-primary" data-tab-go="B">Lanjut ke Diagram ${icon('right')}</button>`:`<div class="rowflex"><button class="btn" id="l3reset">Hapus Semua Garis</button>${confirmBtn('l3a')}</div>`}`);
+  requestAnimationFrame(drawL3Lines);const rs=$('#l3reset');if(rs)rs.addEventListener('click',()=>{ST.levels[3].draft.A={};L3SEL=null;save();RENDER['3A']();});
+};
+function drawL3Lines(){
+  const host=$('#l3a-host'),svg=$('#l3svg');if(!host||!svg||CUR!=='l3')return;
+  const l=ST.levels[3],part=l.partA,pairs=part?part.pairs:(l.draft.A||{}),hr=host.getBoundingClientRect();
+  svg.setAttribute('width',hr.width);svg.setAttribute('height',hr.height);svg.setAttribute('viewBox','0 0 '+hr.width+' '+hr.height);
+  let h='';Object.keys(pairs).forEach(lid=>{const a=$('#L3-'+lid),b=$('#R3-'+pairs[lid]);if(!a||!b)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect(),x1=ra.right-hr.left,y1=ra.top+ra.height/2-hr.top,x2=rb.left-hr.left,y2=rb.top+rb.height/2-hr.top;let col='#0077B6',dash='';if(part){const ok=part.rows.find(r=>r.id===lid).ok;col=ok?'#12703F':'#B3261E';if(!ok)dash='stroke-dasharray="8 6"';}if(document.body.classList.contains('hc'))col=part?(col==='#12703F'?'#7CFC00':'#ff7b72'):'#ffeb3b';h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="5" stroke-linecap="round" ${dash}/><circle cx="${x1}" cy="${y1}" r="6" fill="${col}"/><circle cx="${x2}" cy="${y2}" r="6" fill="${col}"/>`;});svg.innerHTML=h;
+}
+document.addEventListener('click',e=>{
+  if(CUR!=='l3'||TAB[3]!=='A'||!ST||ST.levels[3].partA)return;
+  const l=e.target.closest('[data-l3l]'),r=e.target.closest('[data-l3r]'),dr=ST.levels[3].draft.A||(ST.levels[3].draft.A={});
+  if(l){L3SEL=L3SEL===l.dataset.l3l?null:l.dataset.l3l;RENDER['3A']();return;}
+  if(r){if(!L3SEL){toast('Pilih komponen biotik di kiri terlebih dahulu.','warn');return;}Object.keys(dr).forEach(k=>{if(dr[k]===r.dataset.l3r)delete dr[k];});dr[L3SEL]=r.dataset.l3r;L3SEL=null;save();RENDER['3A']();}
+});
+PRECHECK.l3a=()=>{if(Object.keys(ST.levels[3].draft.A||{}).length<5){toast('Hubungkan kelima komponen biotik terlebih dahulu.','error');return false;}return true;};
+CONFIRM.l3a=()=>{if(!PRECHECK.l3a())return;const dr=ST.levels[3].draft.A,rows=L3L.map(x=>({id:x.id,item:x.n,ans:name3(L3R,dr[x.id]),key:name3(L3R,L3K[x.id].r),ok:dr[x.id]===L3K[x.id].r,why:L3K[x.id].why})),score=rows.filter(r=>r.ok).length;completePart(3,'A',{pairs:{...dr},rows,score,max:5,xp:score*10,locked:true},'Jawaban terkunci. Skor '+score+'/5.');L3SEL=null;RENDER['3A']();checkLevelDone(3);};
+
+/* L3B: TANAMAN 2.5D BERANIMASI (REVISI) */
+const L3CARDS=[{id:'sun',n:'Cahaya Matahari',img:'sun2'},{id:'air',n:'Udara (CO2)',img:'air'},{id:'water',n:'Air',img:'water2'},{id:'soil',n:'Unsur Hara Tanah',img:'soil'},{id:'pebble',n:'Batu Kerikil',img:'stone'},{id:'moon',n:'Cahaya Bulan',img:'moon'}];
+const L3SLOTS=[{id:'top',n:'Atas',hint:'Arah datang cahaya',need:'sun',cell:'grid-column:2;grid-row:1'},{id:'left',n:'Kiri',hint:'Udara sekitar daun',need:'air',cell:'grid-column:1;grid-row:2'},{id:'right',n:'Kanan',hint:'Kebutuhan cairan',need:'water',cell:'grid-column:3;grid-row:2'},{id:'bottom',n:'Bawah',hint:'Diserap dari tanah',need:'soil',cell:'grid-column:2;grid-row:3'}];
+function plant25DSVG(dr){
+  const has=id=>Object.values(dr||{}).includes(id);
+  return `<svg class="plant-svg" viewBox="0 0 260 230" role="img" aria-label="Ilustrasi tanaman 2.5D beranimasi dengan blok tanah, akar bercabang, batang, dan daun bergoyang">
+    <defs>
+      <linearGradient id="soilTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b5a34"/><stop offset="100%" stop-color="#694022"/></linearGradient>
+      <linearGradient id="soilFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6d4323"/><stop offset="100%" stop-color="#472a14"/></linearGradient>
+      <linearGradient id="grassCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#68c973"/><stop offset="100%" stop-color="#3a8f49"/></linearGradient>
+      <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7ce089"/><stop offset="100%" stop-color="#2e8f4e"/></linearGradient>
+      <linearGradient id="leafDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4bb568"/><stop offset="100%" stop-color="#1e6638"/></linearGradient>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe57f" stop-opacity=".7"/><stop offset="100%" stop-color="#ffe57f" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g class="fx-layer ${has('sun')?'on':''}"><polygon class="sun-beam" points="85,0 175,0 210,150 50,150" fill="url(#beamGrad)"/><circle cx="130" cy="18" r="14" fill="#ffd94a" opacity=".9"/></g>
+    <g class="fx-layer ${has('air')?'on':''}"><circle class="air-puff" cx="42" cy="86" r="10" fill="#bce6fa" opacity=".85"/><circle class="air-puff a2" cx="30" cy="108" r="7" fill="#d9f2fc" opacity=".85"/><path class="air-puff" d="M22,95 Q45,84 68,94" fill="none" stroke="#6ec5ee" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="fx-layer ${has('water')?'on':''}"><path class="drop" d="M198,74 C198,74 205,84 205,88 A7,7 0 1,1 191,88 C191,84 198,74 198,74 Z" fill="#32a8e8"/><path class="drop d2" d="M214,88 C214,88 219,95 219,98 A5,5 0 1,1 209,98 C209,95 214,88 214,88 Z" fill="#5ec4f7"/><path class="drop d3" d="M186,96 C186,96 191,103 191,106 A5,5 0 1,1 181,106 C181,103 186,96 186,96 Z" fill="#218bc9"/></g>
+    <g transform="translate(0,10)"><rect x="46" y="138" width="168" height="22" rx="10" fill="url(#soilTop)"/><rect x="46" y="148" width="168" height="62" rx="12" fill="url(#soilFront)"/><path d="M46,146 Q78,136 110,145 T174,144 T214,146 L214,154 Q180,150 130,155 T46,154 Z" fill="url(#grassCap)"/><circle cx="72" cy="176" r="4" fill="#3a2110" opacity=".65"/><circle cx="112" cy="192" r="5" fill="#825330" opacity=".55"/><circle cx="164" cy="172" r="3.5" fill="#3a2110" opacity=".6"/><circle cx="188" cy="194" r="4.5" fill="#825330" opacity=".5"/><path d="M130,148 C128,165 112,174 96,192" fill="none" stroke="#e3c093" stroke-width="4" stroke-linecap="round"/><path d="M130,148 C132,166 148,176 164,194" fill="none" stroke="#d9b282" stroke-width="4" stroke-linecap="round"/><path d="M126,162 C116,168 106,168 96,166" fill="none" stroke="#d9b282" stroke-width="2.5" stroke-linecap="round"/><path d="M134,162 C146,170 154,170 166,168" fill="none" stroke="#d9b282" stroke-width="2.5" stroke-linecap="round"/><path d="M130,156 C130,174 126,184 124,198" fill="none" stroke="#edd0a8" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="fx-layer ${has('soil')?'on':''}"><circle class="sparkle" cx="92" cy="182" r="5" fill="#ffd15c"/><circle class="sparkle s2" cx="136" cy="198" r="6" fill="#90f0a7"/><circle class="sparkle s3" cx="172" cy="186" r="5" fill="#ffd15c"/></g>
+    <g class="foliage-sway"><path d="M130,158 C128,132 132,108 130,78" fill="none" stroke="#246e40" stroke-width="8" stroke-linecap="round"/><path d="M130,158 C128,132 132,108 130,78" fill="none" stroke="#40a862" stroke-width="3" stroke-linecap="round" transform="translate(-1.5,0)"/><path d="M129,116 C96,112 72,96 70,74 C98,74 122,92 129,116 Z" fill="url(#leafLight)"/><path d="M131,106 C164,102 188,84 190,62 C160,62 138,82 131,106 Z" fill="url(#leafDark)"/><path d="M130,82 C112,62 114,34 130,22 C146,34 148,62 130,82 Z" fill="url(#leafLight)"/></g>
+  </svg>`;
+}
+function flowSVG(){
+  return `<svg viewBox="0 0 700 330" role="img" aria-label="Diagram alir fotosintesis" style="width:100%;height:auto;background:var(--soft);border-radius:14px;border:2px solid var(--border)"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2D6A4F"/></marker></defs><g font-family="Arial" font-size="14" font-weight="700" fill="#14261D"><rect x="20" y="20" width="170" height="50" rx="12" fill="#FFE8A3" stroke="#B85C00" stroke-width="3"/><text x="105" y="50" text-anchor="middle">Cahaya Matahari</text><rect x="20" y="100" width="170" height="50" rx="12" fill="#dff1fb" stroke="#0077B6" stroke-width="3"/><text x="105" y="130" text-anchor="middle">Udara (CO2)</text><rect x="20" y="180" width="170" height="50" rx="12" fill="#bfe6f5" stroke="#0077B6" stroke-width="3"/><text x="105" y="210" text-anchor="middle">Air</text><rect x="20" y="260" width="170" height="50" rx="12" fill="#e7cfae" stroke="#7F4F24" stroke-width="3"/><text x="105" y="290" text-anchor="middle">Unsur Hara Tanah</text><rect x="260" y="110" width="170" height="110" rx="16" fill="#b7e4c7" stroke="#2D6A4F" stroke-width="4"/><text x="345" y="160" text-anchor="middle">TUMBUHAN HIJAU</text><text x="345" y="182" text-anchor="middle" font-size="12">fotosintesis</text><rect x="510" y="60" width="170" height="50" rx="12" fill="#fff" stroke="#2D6A4F" stroke-width="3"/><text x="595" y="90" text-anchor="middle">Glukosa</text><rect x="510" y="150" width="170" height="50" rx="12" fill="#fff" stroke="#2D6A4F" stroke-width="3"/><text x="595" y="180" text-anchor="middle">Oksigen (O2)</text><rect x="510" y="240" width="170" height="50" rx="12" fill="#fff" stroke="#2D6A4F" stroke-width="3"/><text x="595" y="270" text-anchor="middle">Pertumbuhan</text></g><g stroke="#2D6A4F" stroke-width="4" fill="none" marker-end="url(#ar)"><path d="M190 45L260 120"/><path d="M190 125L260 150"/><path d="M190 205L260 185"/><path d="M190 285L260 210"/><path d="M430 140L510 90"/><path d="M430 165L510 175"/><path d="M430 200L510 265"/></g></svg>`;
+}
+DROPS.l3b=(id,zone)=>{const l=ST.levels[3];if(l.partB)return;const dr=l.draft.B||(l.draft.B={});Object.keys(dr).forEach(k=>{if(dr[k]===id)delete dr[k];});if(zone)dr[zone]=id;SEL.id=null;SEL.ctx=null;save();RENDER['3B']();};
+RENDER['3B']=function(){
+  const l=ST.levels[3],part=l.partB,dr=part?part.slots:(l.draft.B||(l.draft.B={})),placed=Object.values(dr);
+  const tcard=c=>`<div class="dcard tc pop ${part?'locked':''} ${SEL.id===c.id?'sel':''}" data-drag-id="${c.id}" data-drag-ctx="l3b"><button type="button" class="tcard dhandle" data-drag-handle ${part?'disabled':''} aria-pressed="${SEL.id===c.id}" style="width:auto">${miniThumb(c.img)}<span>${esc(c.n)}</span></button></div>`;
+  const slot=s=>{const cid=dr[s.id],c=cid&&L3CARDS.find(x=>x.id===cid),res=part&&part.rows.find(r=>r.id===s.id);return `<button type="button" class="slot ${c?'filled':''} ${res?(res.ok?'ok':'bad'):''}" style="${s.cell}" data-drop-ctx="l3b" data-zone="${s.id}" data-slot="${s.id}" ${part?'disabled':''}>${c?miniThumb(c.img)+'<span>'+esc(c.n)+'</span>':'<span>Slot '+s.n+'</span><small>'+s.hint+'</small>'}${res?'<small>'+icon(res.ok?'check':'x')+' '+(res.ok?'Benar':'Salah')+'</small>':''}</button>`;};
+  let res=part?`<h3>Diagram Alir Lengkap</h3>${flowSVG()}<p>Skor <strong>${part.score}/${part.max}</strong> (+${part.xp} XP)</p>${resultList(part.rows)}<button class="btn btn-primary" data-nav="map">Kembali ke Peta</button>`:'';
+  setHTML($('#panel-3B'),`<p class="lead">Lengkapi diagram tanaman 2.5D: seret kartu ke slot di sekeliling tumbuhan (Atas: cahaya, Kiri: udara, Kanan: air, Bawah: unsur hara). Efek animasi menyala otomatis saat kartu dipasang!</p><div class="diag"><div style="grid-column:2;grid-row:2;text-align:center">${plant25DSVG(dr)}</div>${L3SLOTS.map(slot).join('')}</div><div class="pool" data-drop-ctx="l3b" data-zone=""><h3>Kartu tersedia</h3><div style="display:flex;gap:.6rem;flex-wrap:wrap">${L3CARDS.filter(c=>!placed.includes(c.id)).map(tcard).join('')||'<em>Semua kartu telah ditempatkan.</em>'}</div></div><div style="margin-top:1rem">${part?'':confirmBtn('l3b')}</div>${res}`);
+};
+document.addEventListener('click',e=>{if(CUR!=='l3'||TAB[3]!=='B'||!ST||ST.levels[3].partB||Date.now()-lastAssign<80)return;const s=e.target.closest('[data-slot]');if(!s||SEL.id)return;const dr=ST.levels[3].draft.B||{};if(dr[s.dataset.slot])DROPS.l3b(dr[s.dataset.slot],'');});
+PRECHECK.l3b=()=>{const dr=ST.levels[3].draft.B||{};if(L3SLOTS.some(s=>!dr[s.id])){toast('Isi keempat slot diagram terlebih dahulu.','error');return false;}return true;};
+CONFIRM.l3b=()=>{if(!PRECHECK.l3b())return;const dr=ST.levels[3].draft.B,why={top:'Cahaya matahari sumber energi fotosintesis.',left:'CO2 dari udara bahan baku fotosintesis.',right:'Air bahan baku fotosintesis dan pelarut zat.',bottom:'Unsur hara tanah menunjang pertumbuhan.'},rows=L3SLOTS.map(s=>({id:s.id,item:'Slot '+s.n,ans:name3(L3CARDS,dr[s.id]),key:name3(L3CARDS,s.need),ok:dr[s.id]===s.need,why:why[s.id]})),score=rows.filter(r=>r.ok).length;completePart(3,'B',{slots:{...dr},rows,score,max:4,xp:score*10,locked:true},'Jawaban terkunci. Skor '+score+'/4.');RENDER['3B']();checkLevelDone(3);};
+
+/* ================= LEVEL 4 ================= */
+const SIM={A:{title:'Kondisi A: Ekosistem Optimal',img:'healthy',water:100,moist:75,photo:100,stomata:'Terbuka',turgor:'Tinggi',state:'Tanaman hijau segar',color:'#12703F',note:'Pasokan air dan cahaya cukup. Stomata terbuka sehingga CO2 masuk dan fotosintesis maksimal.'},B:{title:'Kondisi B: Kekeringan Ekstrem',img:'wilted',water:0,moist:10,photo:5,stomata:'Menutup',turgor:'Rendah',state:'Tanaman layu dan kering',color:'#B3261E',note:'Tanpa air, sel kehilangan turgor, stomata menutup, CO2 sulit masuk, fotosintesis hampir berhenti.'}};
+let SIMMODE='A';
+function stomataSVG(open){return `<svg viewBox="0 0 120 70" width="110" role="img" aria-label="Stomata ${open?'terbuka':'menutup'}"><path d="M10 35C30 ${open?8:30} 90 ${open?8:30} 110 35 90 ${open?62:40} 30 ${open?62:40} 10 35z" fill="#52B788" stroke="#2D6A4F" stroke-width="4"/><ellipse cx="60" cy="35" rx="${open?26:30}" ry="${open?9:1.5}" fill="${open?'#14261D':'#2D6A4F'}"/></svg>`;}
+function simPanel(k,show){
+  const s=SIM[k],meter=(lab,val,col)=>`<div class="meter"><div style="display:flex;justify-content:space-between"><span>${lab}</span><strong>${val}%</strong></div><div class="bar" role="progressbar" aria-valuenow="${val}"><i style="width:${show?val:0}%;background:${col}"></i></div></div>`;
+  const fx=k==='A'?`<div class="sim-fx"><span class="fx-sun"></span><span class="fx-o2" style="left:22%"></span><span class="fx-o2" style="left:48%;animation-delay:1s"></span><span class="fx-o2" style="left:74%;animation-delay:2s"></span></div>`:`<div class="sim-fx"><div class="fx-dry"></div><span class="fx-heat" style="left:20%"></span><span class="fx-heat" style="left:55%;animation-delay:1.1s"></span></div>`;
+  return `<div class="card"><h3 style="color:${s.color}">${s.title}</h3><div class="sim-photo-wrap">${photo(s.img,'md')}${fx}</div><p><span class="chip-st" style="color:${s.color}">${icon(k==='A'?'check':'x')} ${s.state}</span></p>${meter('Pasokan air',s.water,'#0077B6')}${meter('Kelembapan tanah',s.moist,'#7F4F24')}${meter('Laju fotosintesis',s.photo,'#2D6A4F')}<div style="display:flex;gap:1rem;align-items:center">${stomataSVG(k==='A')}<div><div>Stomata: <strong>${s.stomata}</strong></div><div>Turgor: <strong>${s.turgor}</strong></div></div></div><p>${s.note}</p></div>`;
+}
+function drawSim(){
+  const host=$('#simhost');if(!host)return;host.className='sim '+(SIMMODE==='S'?'split':'');
+  setHTML(host,(SIMMODE==='B'?'':simPanel('A',false))+(SIMMODE==='A'?'':simPanel('B',false)));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('#simhost .bar i').forEach(i=>{i.style.width=i.parentNode.getAttribute('aria-valuenow')+'%';});}));
+  $$('#simctl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===SIMMODE));
+  const l=ST.levels[4],dr=l.draft.A||(l.draft.A={});if(SIMMODE==='A'||SIMMODE==='S')dr.A=true;if(SIMMODE==='B'||SIMMODE==='S')dr.B=true;save();
+  if(dr.A&&dr.B&&!l.partA){l.partA={done:true,score:0,max:0,xp:20,viewed:true};save();refreshTabs(4);updateHud();toast('Simulasi selesai (+20 XP). Aktivitas B terbuka.','success');}
+  const nx=$('#simnext');if(nx)nx.innerHTML=l.partA?`<button class="btn btn-primary" data-tab-go="B">Lanjut ke Analisis Dampak ${icon('right')}</button>`:'<p><em>Lihat Kondisi A dan Kondisi B (atau Split-Screen) untuk membuka Aktivitas B.</em></p>';
+}
+RENDER['4A']=function(){setHTML($('#panel-4A'),`<p class="lead">Bandingkan dua kondisi ekosistem tanaman.</p><div class="seg" id="simctl"><button type="button" class="btn" data-mode="A" aria-pressed="true">Kondisi A (Optimal)</button><button type="button" class="btn" data-mode="B" aria-pressed="false">Kondisi B (Kekeringan)</button><button type="button" class="btn" data-mode="S" aria-pressed="false">Split-Screen Berdampingan</button></div><div id="simhost" class="sim" style="margin-top:1rem"></div><div id="simnext" style="margin-top:1rem"></div>`);$$('#simctl button').forEach(b=>b.addEventListener('click',()=>{SIMMODE=b.dataset.mode;drawSim();}));SIMMODE='A';drawSim();};
+const CL={dampak:['layu','kering','terhambat','mati','kerdil','menguning','tidak tumbuh','gagal tumbuh','lambat','menurun','stres'],proses:['fotosintesis','metabolisme','kehidupan','hidup','tumbuh','pertumbuhan','turgor','transpor','angkut','nutrisi','mineral','melarutkan','bahan baku','sel']};
+RENDER['4B']=function(){
+  const l=ST.levels[4],part=l.partB,dr=l.draft.C||(l.draft.C={a:'',d:'',r:''}),v=part?part.blanks:dr,dis=part?'disabled':'';
+  let res=part?`<p>Skor total <strong>${part.score}/${part.max}</strong> (+${part.xp} XP)</p><h3>Pembahasan Kesimpulan</h3>${resultList(part.rows.filter(r=>r.item.startsWith('Rumpang')))}<button class="btn btn-primary" data-nav="map">Kembali ke Peta</button>`:'';
+  setHTML($('#panel-4B'),`<p class="lead">Jawab tiga soal analisis, lalu lengkapi paragraf kesimpulan.</p>${mcqHTML(4,'B',Q4,part?{answers:part.answers}:null)}<div class="card"><h3>Lengkapi Kesimpulan</h3><p class="cloze">Perubahan komponen abiotik berupa <input type="text" id="cz-a" value="${esc(v.a)}" ${dis}> dapat menyebabkan tanaman mengalami <input type="text" id="cz-d" value="${esc(v.d)}" ${dis}> karena <input type="text" class="wide" id="cz-r" value="${esc(v.r)}" ${dis}>.</p></div><div style="margin-top:1rem">${part?'':confirmBtn('l4b')}</div>${res}`);
+  ['a','d','r'].forEach(k=>{const el=$('#cz-'+k);if(el&&!part)el.addEventListener('input',()=>{(ST.levels[4].draft.C||(ST.levels[4].draft.C={a:'',d:'',r:''}))[k]=el.value;save();});});
+};
+PRECHECK.l4b=()=>{if(!mcqComplete(4,'B',Q4))return false;const c=ST.levels[4].draft.C||{};if(!(c.a||'').trim()||!(c.d||'').trim()||(c.r||'').trim().length<5){toast('Lengkapi ketiga rumpang kesimpulan terlebih dahulu.','error');return false;}return true;};
+CONFIRM.l4b=()=>{if(!PRECHECK.l4b())return;const m=mcqScore(4,'B',Q4),c=ST.levels[4].draft.C,aOk=hasAny(c.a,['air','h2o']),dOk=hasAny(c.d,CL.dampak),rOk=(hasAny(c.r,CL.proses)&&(hasAny(c.r,['air','h2o','cairan'])||countAny(c.r,CL.proses)>=2));const rows=m.rows.concat([{item:'Rumpang 1 (komponen abiotik)',ans:c.a,key:'Air',ok:aOk,why:'Komponen yang berubah adalah air.'},{item:'Rumpang 2 (dampak)',ans:c.d,key:'Layu atau pertumbuhan terhambat',ok:dOk,why:'Turgor turun sehingga tanaman layu.'},{item:'Rumpang 3 (alasan)',ans:c.r,key:'Air dibutuhkan untuk proses kehidupan, fotosintesis, dan metabolisme',ok:rOk,why:'Air bahan baku fotosintesis dan pengangkut zat.'}]);const score=m.score+(aOk?1:0)+(dOk?1:0)+(rOk?1:0);completePart(4,'B',{answers:m.answers,blanks:{a:c.a,d:c.d,r:c.r},rows,score,max:6,xp:m.score*20+((aOk?1:0)+(dOk?1:0)+(rOk?1:0))*10,locked:true},'Jawaban terkunci. Skor '+score+'/6.');RENDER['4B']();checkLevelDone(4);};
+
+/* ================= LKPD AKHIR & PDF ================= */
+const ESAI=['Jelaskan mengapa ikan dapat mati massal saat eutrofikasi walau air melimpah.','Prediksikan dampak kekeringan 3 bulan pada rantai makanan lahan pertanian.','Evaluasi pernyataan petani bahwa cacing tanah tidak berguna.','Bandingkan peran jamur (biotik) dan batu (abiotik) di ekosistem hutan.','Rancang tiga upaya menjaga air dan tanah dari pencemaran beserta dampaknya pada biotik.'];
+const micBtn=id=>`<button type="button" class="btn btn-ghost mic" data-mic="${id}" aria-pressed="false" aria-label="Dikte suara">${icon('mic')}</button>`;
+function renderLKPD(){
+  const p=ST.profile,l=ST.lkpd,rec=[1,2,3,4].map(n=>`<tr><td>Level ${n}: ${LEVELS[n].title}</td><td>${xpOf(n)}</td><td>${Math.round(levelAcc(n)*100)}%</td><td>${starsHTML(ST.levels[n].stars)}</td></tr>`).join('');
+  const t1=OBJ_ORDER.map(id=>{const r=ST.levels[1].partB.detail[id],a=ST.levels[1].partB.answers[id];return `<tr><td>${esc(OBJ[id].name)}</td><td>${esc(cap(a.k))}</td><td>${esc(a.c)}</td><td>${icon(r.kOk&&r.cOk?'check':'x')} ${r.kOk&&r.cOk?'Benar':'Salah'}</td></tr>`;}).join('');
+  setHTML($('#page-lkpd'),`<h1>LKPD Akhir</h1><div class="card"><h2>Identitas</h2><p>Nama: <strong>${esc(p.nama)}</strong> | No. Absen: <strong>${esc(p.absen)}</strong> | Kelas: <strong>${esc(p.kelas)}</strong> | Sekolah: <strong>${esc(p.sekolah)}</strong></p></div>
+   <div class="card" style="margin-top:1rem"><h2>Rekap Skor, XP, dan Bintang</h2><div class="tw"><table><thead><tr><th>Level</th><th>XP</th><th>Akurasi</th><th>Bintang</th></tr></thead><tbody>${rec}</tbody></table></div><p>Total XP: <strong>${totalXP()}</strong></p></div>
+   <div class="card" style="margin-top:1rem"><h2>Tabel Hasil Pengamatan Level 1</h2><div class="tw"><table><thead><tr><th>Komponen</th><th>Klasifikasi</th><th>Ciri teramati</th><th>Status</th></tr></thead><tbody>${t1}</tbody></table></div></div>
+   <div class="card" style="margin-top:1rem"><h2>Esai Analisis HOTS</h2>${ESAI.map((q,i)=>`<div class="field"><label for="es${i}"><strong>${i+1}.</strong> ${esc(q)}</label><div class="rowflex"><textarea id="es${i}" data-lk="e${i}" rows="4">${esc(l.esai[i])}</textarea>${micBtn('es'+i)}</div></div>`).join('')}</div>
+   <div class="card" style="margin-top:1rem"><h2>Kesimpulan</h2><div class="rowflex"><textarea id="kes" data-lk="k" rows="3">${esc(l.kesimpulan)}</textarea>${micBtn('kes')}</div><h2>Refleksi Belajar</h2><div class="rowflex"><textarea id="ref" data-lk="r" rows="3">${esc(l.refleksi)}</textarea>${micBtn('ref')}</div></div>
+   <div style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap"><button class="btn btn-primary" id="pdfBtn">${icon('down')} Unduh LKPD (PDF)</button><button class="btn" data-nav="map">Kembali ke Peta</button></div>`);
+  $('#pdfBtn').addEventListener('click',exportPDF);
+}
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.lk||!ST)return;const k=t.dataset.lk;if(k[0]==='e'&&k.length===2)ST.lkpd.esai[+k[1]]=t.value;else if(k==='k')ST.lkpd.kesimpulan=t.value;else if(k==='r')ST.lkpd.refleksi=t.value;clearTimeout(t._s);t._s=setTimeout(save,400);});
+function exportPDF(){
+  const l=ST.lkpd;if([...l.esai.map(x=>x.trim().length),l.kesimpulan.trim().length,l.refleksi.trim().length].some(n=>n<15)){toast('Lengkapi kelima esai, kesimpulan, dan refleksi (min. 15 karakter).','error');return;}
+  if(!window.jspdf||!window.jspdf.jsPDF){toast('Pustaka jsPDF belum termuat.','error');return;}
+  try{const name=buildPDF();toast('PDF berhasil diunduh: '+name,'success');showDeleteModal();}catch(err){toast('Gagal membuat PDF: '+err.message,'error');}
+}
+function buildPDF(){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),PW=210,PH=297,M=15,CW=180,BOT=PH-18;let y=M;
+  const LH=fs=>fs*0.3528*1.4,clean=s=>String(s==null?'':s).replace(/[^\x09\x0A\x20-\x7E\u00A0-\u00FF]/g,'?'),need=h=>{if(y+h>BOT){doc.addPage();y=M;}};
+  const para=(str,o={})=>{const fs=o.fs||10;doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(fs);doc.setTextColor(...(o.c||[0,0,0]));doc.splitTextToSize(clean(str||'-'),CW-(o.ind||0)).forEach(ln=>{need(LH(fs));doc.text(ln,M+(o.ind||0),y+LH(fs)*.75);y+=LH(fs);});y+=(o.gap===undefined?1.5:o.gap);};
+  const h2=str=>{need(16);doc.setFillColor(45,106,79);doc.rect(M,y,CW,7.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(11);doc.setTextColor(255,255,255);doc.text(clean(str),M+3,y+5.2);y+=11;doc.setTextColor(0,0,0);};
+  const table=(cols,rows)=>{const fs=8.5,lh=LH(fs),pad=1.8;const dr=(cells,head)=>{doc.setFontSize(fs);const lines=cells.map((c,i)=>doc.splitTextToSize(clean(c&&typeof c==='object'?c.t:c||'-'),cols[i].w-2*pad));const h=Math.max(...lines.map(x=>x.length))*lh+2*pad;if(y+h>BOT){doc.addPage();y=M;if(!head)dr(cols.map(c=>c.h),true);}let x=M;cells.forEach((c,i)=>{if(head){doc.setFillColor(226,243,234);doc.rect(x,y,cols[i].w,h,'FD');}else doc.rect(x,y,cols[i].w,h);const o=c&&typeof c==='object'?c:{};doc.setFont('helvetica',(head||o.b)?'bold':'normal');doc.setTextColor(...(o.c||[0,0,0]));lines[i].forEach((ln,k)=>doc.text(ln,x+pad,y+pad+lh*k+lh*.75));x+=cols[i].w;});doc.setTextColor(0,0,0);y+=h;};dr(cols.map(c=>c.h),true);rows.forEach(r=>dr(r,false));y+=3;};
+  const st=ok=>({t:ok?'Benar':'Salah',b:true,c:ok?[18,112,63]:[179,38,30]}),p=ST.profile;
+  doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(45,106,79);doc.text('LKPD ECO QUEST: Adventure of Ecosystem',M,y+6);y+=9;
+  para('IPA Kelas VII Fase D - Bab 5: Komponen Biotik dan Abiotik',{fs:10,gap:4});
+  h2('A. Identitas Peserta Didik');table([{h:'Data',w:50},{h:'Keterangan',w:130}],[['Nama Lengkap',p.nama],['Nomor Absen',p.absen],['Kelas',p.kelas],['Sekolah',p.sekolah]]);
+  h2('B. Rekap Skor, XP, dan Bintang');table([{h:'Level',w:80},{h:'XP',w:25},{h:'Akurasi',w:35},{h:'Bintang',w:40}],[1,2,3,4].map(n=>['Level '+n+': '+LEVELS[n].title,String(xpOf(n)),Math.round(levelAcc(n)*100)+'%',ST.levels[n].stars+' dari 3']));
+  h2('C. Hasil Pengamatan Level 1');table([{h:'Komponen',w:38},{h:'Klasifikasi',w:25},{h:'Ciri',w:92},{h:'Status',w:25}],OBJ_ORDER.map(id=>{const r=ST.levels[1].partB.detail[id],a=ST.levels[1].partB.answers[id];return [OBJ[id].name,cap(a.k),a.c,st(r.kOk&&r.cOk)];}));
+  h2('D. Esai Analisis HOTS');ESAI.forEach((q,i)=>{para((i+1)+'. '+q,{b:true,gap:1});para(ST.lkpd.esai[i],{ind:4,gap:3});});
+  h2('E. Kesimpulan');para(ST.lkpd.kesimpulan,{gap:3});h2('F. Refleksi Belajar');para(ST.lkpd.refleksi,{gap:5});
+  need(48);doc.setDrawColor(45,106,79);doc.rect(M,y,85,36);doc.rect(M+95,y,85,36);doc.text('NILAI: ...... / 100',M+3,y+28);doc.text('PARAF GURU',M+98,y+6);
+  const file='LKPD_ECO_QUEST_'+(p.nama.trim().replace(/\s+/g,'_').replace(/[^A-Za-z0-9_\-]/g,'')||'Siswa')+'_'+String(p.absen).replace(/[^0-9]/g,'')+'.pdf';doc.save(file);return file;
+}
+let delTimer=null;
+function showDeleteModal(){
+  let sec=15;
+  Modal.open(`<h2 id="mTitle">Hapus Data Sesi?</h2><p>PDF sudah diunduh. Data sesi <strong>${esc(ST.profile.nama)}</strong> akan dihapus otomatis dalam <strong id="delSec">${sec}</strong> detik.</p><div class="actions"><button class="btn btn-primary" id="delNow">Hapus Sekarang</button><button class="btn" id="delCancel">Batalkan (simpan data)</button></div>`,{dismissible:false,onClose(){clearInterval(delTimer);}});
+  const doDelete=()=>{clearInterval(delTimer);const k=ST.key;Modal.close();try{localStorage.removeItem(k);}catch(e){}ST=null;['fNama','fAbsen','fSekolah'].forEach(i=>{$('#'+i).value='';});$('#fKelas').value='VII';updateHud();go('orient');toast('Data sesi dihapus.','success');};
+  $('#delNow').addEventListener('click',doDelete);$('#delCancel').addEventListener('click',()=>{clearInterval(delTimer);Modal.close();toast('Data tetap tersimpan.','info');});
+  delTimer=setInterval(()=>{sec--;const e=$('#delSec');if(e)e.textContent=sec;if(sec<=0)doDelete();},1000);
+}
+
+/* ================= DIKTE SUARA & AKSESIBILITAS ================= */
+let REC=null;
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-mic]');if(!b)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Dikte suara tidak didukung browser ini.','error');return;}if(REC){REC.stop();return;}
+  const ta=document.getElementById(b.dataset.mic);if(!ta)return;const r=new SR();r.lang='id-ID';r.continuous=true;
+  r.onresult=ev=>{let txt='';for(let i=ev.resultIndex;i<ev.results.length;i++)if(ev.results[i].isFinal)txt+=ev.results[i][0].transcript+' ';if(txt){ta.value=(ta.value+' '+txt.trim()).trim();ta.dispatchEvent(new Event('input',{bubbles:true}));}};
+  r.onend=()=>{REC=null;b.setAttribute('aria-pressed','false');b.classList.remove('rec');};
+  try{r.start();REC=r;b.setAttribute('aria-pressed','true');b.classList.add('rec');toast('Mendengarkan...','info');}catch(er){}
+});
+function renderA11y(){
+  const sw=(k,label)=>`<div class="row"><span id="lb-${k}">${label}</span><button type="button" class="sw" role="switch" aria-checked="${!!settings[k]}" data-sw="${k}">${settings[k]?'Aktif':'Mati'}</button></div>`;
+  $('#a11yPanel').innerHTML=`<h2 style="font-size:1.2rem">Panel Aksesibilitas</h2><div class="row"><span>1. Ukuran teks</span><div class="sizes">${['A-','A','A+','A++'].map((n,i)=>`<button type="button" data-size="${i}" aria-pressed="${settings.size===i}">${n}</button>`).join('')}</div></div>${sw('dys','2. Font ramah disleksia')}${sw('space','3. Spasi teks lebar')}${sw('hc','4. Kontras tinggi')}${sw('motion','5. Kurangi gerakan')}${sw('tts','6. Text-to-Speech ID')}${sw('sfx','Suara efek game')}${sw('assign','8. Mode pilih tanpa seret')}<div class="row"><span>9. Glosarium</span><button type="button" class="btn" id="a11yGlos" style="min-height:36px">Buka</button></div>${sw('alts','10. Tampilkan deskripsi alt')}<button class="btn btn-primary" id="a11yClose" style="margin-top:.8rem">Tutup Panel</button>`;
+}
+function toggleA11y(open){const p=$('#a11yPanel'),o=open===undefined?p.hidden:open;p.hidden=!o;$('#a11yFab').setAttribute('aria-expanded',o);if(o)renderA11y();}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#sfxTopBtn')){settings.sfx=!settings.sfx;applySettings();syncSfxBtn();return;}
+  if(e.target.closest('[data-reload-img]')){reloadPhotos(document);return;}
+  if(e.target.closest('#a11yFab')){toggleA11y();return;}
+  if(e.target.closest('#a11yClose')){toggleA11y(false);return;}
+  if(e.target.closest('#glosFab')||e.target.closest('#a11yGlos')){openGlossary();return;}
+  const s=e.target.closest('[data-sw]');if(s){const k=s.dataset.sw;settings[k]=!settings[k];applySettings();renderA11y();if(k==='sfx')syncSfxBtn();if(k==='hc'&&CUR==='l3')drawL3Lines();return;}
+  const z=e.target.closest('[data-size]');if(z){settings.size=+z.dataset.size;applySettings();renderA11y();}
+});
+const GLOS=[['Ekosistem','Sistem ekologi hasil interaksi komponen biotik dan abiotik.'],['Komponen biotik','Makhluk hidup: produsen, konsumen, dekomposer.'],['Komponen abiotik','Benda tak hidup: air, udara, tanah, cahaya, suhu, batuan.'],['Produsen','Organisme pembuat makanan sendiri (fotosintesis).'],['Dekomposer','Pengurai sisa makhluk hidup menjadi unsur hara.'],['Fotosintesis','Pembuatan glukosa dari CO2 dan air dengan energi cahaya.'],['Turgor','Tekanan air dalam sel tumbuhan yang menjaga kekokohan.'],['Eutrofikasi','Ledakan alga akibat unsur hara berlebih yang menurunkan O2 terlarut.']];
+function openGlossary(){
+  const list=q=>GLOS.filter(g=>!q||norm(g[0]+' '+g[1]).includes(norm(q))).map(g=>`<dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd>`).join('')||'<p>Istilah tidak ditemukan.</p>';
+  Modal.open(`<h2 id="mTitle">Glosarium Istilah Ekosistem</h2><div class="field"><label for="glq">Cari istilah</label><input id="glq" type="text"></div><dl class="gl" id="gll">${list('')}</dl><div class="actions"><button class="btn btn-primary" data-close>Tutup</button></div>`);
+  $('#glq').addEventListener('input',e=>{$('#gll').innerHTML=list(e.target.value);});
+}
+
+/* ================= INIT ================= */
+applySettings();renderOrient();renderCharUI();$('#idForm').addEventListener('submit',validateIdentity);updateHud();syncSfxBtn();
+</script>
+</body>
+</html>
